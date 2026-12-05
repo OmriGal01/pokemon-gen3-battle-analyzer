@@ -25,6 +25,7 @@ from backend.recognizer_worker.visual_extractors import (
     PARTY_SLOT_ROIS,
     PLAYER_NAMEPLATE_ROI,
     HpBarColor,
+    is_full_battle_dialogue_box,
     preprocess_battle_dialogue_roi,
     preprocess_nameplate_roi,
     read_hp_bar,
@@ -495,6 +496,118 @@ def _extract_party_menu_members(
             )
 
 
+def _hp_color_for_percent(hp_percent: float) -> HpBarColor:
+    if hp_percent <= 0.0:
+        return HpBarColor.EMPTY
+    if hp_percent <= 20.0:
+        return HpBarColor.RED
+    if hp_percent <= 50.0:
+        return HpBarColor.YELLOW
+    return HpBarColor.GREEN
+
+
+def smooth_hp_timeline(
+    timeline: Sequence[HpSnapshot],
+    *,
+    max_dropout_run: int = 4,
+    min_dip_drop_percent: float = 15.0,
+    leading_slide_jump_percent: float = 25.0,
+) -> list[HpSnapshot]:
+    """Repair HUD slide-in ramps and transient occlusion/hit-shake dips without masking real damage."""
+    smoothed = [snap.model_copy() for snap in timeline]
+    total = len(smoothed)
+    if total < 3:
+        return smoothed
+
+    side_fields = (
+        ("player_species", "player_hp_percent", "player_hp_color"),
+        ("opponent_species", "opponent_hp_percent", "opponent_hp_color"),
+    )
+
+    for species_attr, hp_attr, color_attr in side_fields:
+        # Pass 1: Clear 1-2 frame HUD slide-in artifacts where a Pokémon appears at very low HP
+        # (e.g., 3.1%) and immediately jumps up >=25% to its real HP on the next frame(s).
+        for idx in range(total - 1):
+            curr_hp = getattr(smoothed[idx], hp_attr)
+            prev_hp = getattr(smoothed[idx - 1], hp_attr) if idx > 0 else None
+            if curr_hp is None or (prev_hp is not None and prev_hp > 0.0):
+                continue
+            lookahead_end = min(total, idx + 3)
+            future_vals = [
+                getattr(smoothed[j], hp_attr)
+                for j in range(idx + 1, lookahead_end)
+                if getattr(smoothed[j], hp_attr) is not None
+            ]
+            if future_vals and max(future_vals) - curr_hp >= leading_slide_jump_percent:
+                setattr(smoothed[idx], hp_attr, None)
+                setattr(smoothed[idx], color_attr, HpBarColor.HIDDEN)
+
+        # Pass 2: Interpolate short 1-4 frame downward spikes (0%, hidden, or partial menu occlusion
+        # like 100% -> 48% -> 100%) when the same species sits higher both before and after.
+        idx = 1
+        while idx < total - 1:
+            prev_hp = getattr(smoothed[idx - 1], hp_attr)
+            curr_hp = getattr(smoothed[idx], hp_attr)
+            if prev_hp is None or prev_hp <= 0.0:
+                idx += 1
+                continue
+
+            is_glitch_start = curr_hp is None or (prev_hp - curr_hp) >= min_dip_drop_percent
+            if not is_glitch_start:
+                idx += 1
+                continue
+
+            # Look ahead up to `max_dropout_run` frames for a recovery back up near `prev_hp`.
+            recovery_idx: int | None = None
+            max_probe = min(total - 1, idx + max_dropout_run)
+            for probe in range(idx + 1, max_probe + 1):
+                probe_hp = getattr(smoothed[probe], hp_attr)
+                if probe_hp is None:
+                    continue
+                same_species = (
+                    getattr(smoothed[idx - 1], species_attr) == getattr(smoothed[probe], species_attr)
+                    or getattr(smoothed[idx - 1], species_attr) is None
+                    or getattr(smoothed[probe], species_attr) is None
+                )
+                if not same_species:
+                    break
+                segment_vals = [
+                    getattr(smoothed[k], hp_attr)
+                    for k in range(idx, probe)
+                    if getattr(smoothed[k], hp_attr) is not None
+                ]
+                lowest_in_dip = min(segment_vals) if segment_vals else 0.0
+                surrounding_floor = min(prev_hp, probe_hp)
+                is_zero_or_hidden_dropout = lowest_in_dip == 0.0
+                # Partial non-zero dips (like YES/NO menu occlusion) rebound back to ~prev_hp,
+                # whereas a genuine red-HP close call followed by switching/healing lands elsewhere.
+                is_partial_occlusion_rebound = (
+                    abs(probe_hp - prev_hp) <= 6.0
+                    and (surrounding_floor - lowest_in_dip) >= min_dip_drop_percent
+                )
+                if surrounding_floor >= 10.0 and (
+                    (is_zero_or_hidden_dropout and (surrounding_floor - lowest_in_dip) >= min_dip_drop_percent)
+                    or is_partial_occlusion_rebound
+                ):
+                    recovery_idx = probe
+                    break
+
+            if recovery_idx is not None:
+                next_hp = getattr(smoothed[recovery_idx], hp_attr)
+                assert next_hp is not None
+                run_length = recovery_idx - idx
+                for offset in range(run_length):
+                    fraction = (offset + 1) / (run_length + 1)
+                    interpolated = round(prev_hp + (next_hp - prev_hp) * fraction, 1)
+                    setattr(smoothed[idx + offset], hp_attr, interpolated)
+                    setattr(smoothed[idx + offset], color_attr, _hp_color_for_percent(interpolated))
+                idx = recovery_idx
+            else:
+                idx += 1
+
+    return smoothed
+
+
 def build_battle_transcript(
     *,
     manifest: MediaManifest,
@@ -531,9 +644,15 @@ def build_battle_transcript(
         if not loaded_images:
             continue
 
-        preprocessed_dialogues = [
-            preprocess_battle_dialogue_roi(image) for _idx, _ts, _path, image in loaded_images
-        ]
+        # Blank out non-dialogue frames (e.g., FIGHT/BAG command menus and move selection screens)
+        # so stability debouncing and OCR only inspect full-width teal action dialogue boxes.
+        preprocessed_dialogues: list[np.ndarray] = []
+        for _idx, _ts, _path, image in loaded_images:
+            cleaned_box = preprocess_battle_dialogue_roi(image)
+            if is_full_battle_dialogue_box(image):
+                preprocessed_dialogues.append(cleaned_box)
+            else:
+                preprocessed_dialogues.append(np.full_like(cleaned_box, 255))
         stable_positions = set(select_stable_text_frames(preprocessed_dialogues))
 
         tracker = _BattleStateTracker(observed_by_species=observed_by_species)
@@ -614,7 +733,7 @@ def build_battle_transcript(
                 player_pokemon_seen=tracker.seen_by_side[ActorSide.PLAYER],
                 opponent_pokemon_seen=tracker.seen_by_side[ActorSide.OPPONENT],
                 events=events,
-                hp_timeline=hp_timeline,
+                hp_timeline=smooth_hp_timeline(hp_timeline),
             )
         )
 

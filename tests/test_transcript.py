@@ -20,14 +20,17 @@ from backend.recognizer_worker.ocr import OcrResult
 from backend.recognizer_worker.transcript import (
     ActorSide,
     BattleEventType,
+    HpSnapshot,
     build_battle_transcript,
     parse_battle_dialogue_event,
+    smooth_hp_timeline,
 )
 from backend.recognizer_worker.visual_extractors import (
     BATTLE_DIALOGUE_ROI,
     ENEMY_NAMEPLATE_ROI,
     PARTY_SLOT_ROIS,
     PLAYER_NAMEPLATE_ROI,
+    HpBarColor,
 )
 
 SPECIES = ("Marshtomp", "Breloom", "Swellow", "Numel", "Torkoal")
@@ -286,3 +289,46 @@ def test_build_battle_transcript_extracts_party_events_and_deterministic_hash(tm
 
     # Identical battle content under different job_ids must share the exact same cache hash.
     assert transcript_a.transcript_hash == transcript_b.transcript_hash
+
+
+def test_smooth_hp_timeline_repairs_hit_flash_dropout_while_preserving_real_faint() -> None:
+    raw_timeline = [
+        HpSnapshot(timestamp_seconds=1.0, opponent_species="Numel", opponent_hp_percent=80.0, opponent_hp_color=HpBarColor.GREEN),
+        # 1-frame hit-shake/flash glitch drops to 0% before bouncing back to 60%.
+        HpSnapshot(timestamp_seconds=1.5, opponent_species="Numel", opponent_hp_percent=0.0, opponent_hp_color=HpBarColor.EMPTY),
+        HpSnapshot(timestamp_seconds=2.0, opponent_species="Numel", opponent_hp_percent=60.0, opponent_hp_color=HpBarColor.GREEN),
+        # Genuine faint stays at 0% and never recovers.
+        HpSnapshot(timestamp_seconds=2.5, opponent_species="Numel", opponent_hp_percent=0.0, opponent_hp_color=HpBarColor.EMPTY),
+        HpSnapshot(timestamp_seconds=3.0, opponent_species="Numel", opponent_hp_percent=0.0, opponent_hp_color=HpBarColor.EMPTY),
+    ]
+
+    cleaned = smooth_hp_timeline(raw_timeline)
+
+    assert cleaned[1].opponent_hp_percent == 70.0
+    assert cleaned[1].opponent_hp_color == HpBarColor.GREEN
+    assert cleaned[3].opponent_hp_percent == 0.0
+    assert cleaned[4].opponent_hp_percent == 0.0
+
+
+def test_smooth_hp_timeline_clears_leading_slide_in_and_partial_menu_occlusion_dips() -> None:
+    raw_timeline = [
+        # Battle start slide-in reads 3.1% before settling at 100%.
+        HpSnapshot(timestamp_seconds=0.5, player_species="Loudred", player_hp_percent=3.1, player_hp_color=HpBarColor.RED),
+        HpSnapshot(timestamp_seconds=1.0, player_species="Loudred", player_hp_percent=100.0, player_hp_color=HpBarColor.GREEN),
+        # Temporary 2-frame partial occlusion (e.g., YES/NO prompt reads ~48% then rebounds to 100%).
+        HpSnapshot(timestamp_seconds=1.5, player_species="Loudred", player_hp_percent=48.0, player_hp_color=HpBarColor.YELLOW),
+        HpSnapshot(timestamp_seconds=2.0, player_species="Loudred", player_hp_percent=48.0, player_hp_color=HpBarColor.YELLOW),
+        HpSnapshot(timestamp_seconds=2.5, player_species="Loudred", player_hp_percent=100.0, player_hp_color=HpBarColor.GREEN),
+        # Real damage stays down at 62% and must NOT be erased.
+        HpSnapshot(timestamp_seconds=3.0, player_species="Loudred", player_hp_percent=62.0, player_hp_color=HpBarColor.GREEN),
+        HpSnapshot(timestamp_seconds=3.5, player_species="Loudred", player_hp_percent=62.0, player_hp_color=HpBarColor.GREEN),
+    ]
+
+    cleaned = smooth_hp_timeline(raw_timeline)
+
+    assert cleaned[0].player_hp_percent is None
+    assert cleaned[2].player_hp_percent == 100.0
+    assert cleaned[3].player_hp_percent == 100.0
+    assert cleaned[5].player_hp_percent == 62.0
+
+
