@@ -1,0 +1,22 @@
+{
+  "stat_mismatch_gap": 25,
+  "switch_improvement_threshold": 1.0,
+  "close_call_hp_threshold": 20.0,
+  "low_hp_stay_in_threshold": 25.0,
+  "risky_incoming_stab_multiplier": 2.0,
+  "risky_matchup_score_threshold": -0.75,
+  "risk_rating": {
+    "high_min_faints": 1,
+    "high_min_close_calls": 2,
+    "high_min_high_risk_findings": 2,
+    "medium_min_close_calls": 1,
+    "medium_min_high_risk_findings": 1,
+    "medium_min_warnings": 2
+  },
+  "mvp_weights": {
+    "super_effective": 3,
+    "move_used": 1,
+    "resisted_penalty": 1,
+    "faint_penalty": 4
+  }
+}
