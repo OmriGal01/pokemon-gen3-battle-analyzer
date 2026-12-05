@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Gen 3 Battle Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">GEN 3</span>
+      <div>
+        <h1>Pokémon Ruby / Sapphire / Emerald Analyzer</h1>
+        <p class="subtitle">Video-first battle recognition, deterministic Gen 3 strategy &amp; optional LLM coaching</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <label class="api-url-label">
+        API
+        <input id="apiBaseUrl" type="text" value="http://127.0.0.1:8000" aria-label="Backend API URL" />
+      </label>
+      <span id="apiHealthBadge" class="pill pill-muted">Checking API…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left column: Submit new recording + Job History -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Analyze Recording</h2>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-source-tab="upload">Upload Video</button>
+          <button type="button" class="tab" data-source-tab="url">YouTube URL</button>
+        </div>
+
+        <form id="submitForm" class="stack">
+          <label class="field">
+            <span>Recording Title</span>
+            <input id="jobTitle" type="text" placeholder="e.g., Emerald — Flannery Gym Battle" required />
+          </label>
+
+          <div id="uploadFields" class="field">
+            <span>Local Gameplay Video (.mp4, .mkv, .webm, .mov, .avi)</span>
+            <input id="videoFile" type="file" accept=".mp4,.mkv,.webm,.mov,.avi,video/*" />
+          </div>
+
+          <div id="urlFields" class="field hidden">
+            <span>YouTube or Video URL</span>
+            <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Start Time <small>(optional, MM:SS or sec)</small></span>
+              <input id="startTime" type="text" placeholder="e.g. 01:30" />
+            </label>
+            <label class="field">
+              <span>End Time <small>(optional, MM:SS or sec)</small></span>
+              <input id="endTime" type="text" placeholder="e.g. 05:00" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>LLM Coach</span>
+              <select id="coachProvider">
+                <option value="none">None (Deterministic Only)</option>
+                <option value="ollama">Local Ollama (Container)</option>
+                <option value="openrouter">OpenRouter (Cloud)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Coach Model <small>(optional)</small></span>
+              <input id="coachModel" type="text" placeholder="Default from .env" />
+            </label>
+          </div>
+
+          <details class="optional-panel">
+            <summary>Optional Reference Team <small>(video works standalone without this)</small></summary>
+            <p class="helper-text">
+              The analyzer automatically discovers Pokémon shown in battles or on the Party menu.
+              Optionally list extra bench species (comma-separated) for supplementary switch suggestions:
+            </p>
+            <input id="referenceTeamInput" type="text" placeholder="e.g., Marshtomp, Breloom, Swellow, Pelipper" />
+          </details>
+
+          <div id="submitFeedback" class="feedback hidden"></div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary">Queue Analysis</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Recordings</h2>
+          <button id="refreshJobsBtn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+        <div id="jobList" class="job-list">
+          <p class="empty-state">No recordings submitted yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Compare Two Recordings</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Recording A</span>
+            <select id="compareSelectA"><option value="">Select…</option></select>
+          </label>
+          <label class="field">
+            <span>Recording B</span>
+            <select id="compareSelectB"><option value="">Select…</option></select>
+          </label>
+        </div>
+        <button id="compareBtn" type="button" class="btn btn-secondary btn-full">Compare Side-by-Side</button>
+      </section>
+    </aside>
+
+    <!-- Right column: Active Job Results or Side-by-Side Comparison -->
+    <section class="workspace">
+      <div id="emptyWorkspace" class="card empty-hero">
+        <h2>Select or Submit a Gameplay Recording</h2>
+        <p>
+          Upload a local Pokémon Ruby / Sapphire / Emerald clip or paste a YouTube URL with optional
+          start/end timestamps. Click any detected battle finding to jump the video player straight
+          to that moment and inspect the cropped GBA evidence frame.
+        </p>
+      </div>
+
+      <div id="comparePanel" class="card hidden">
+        <div class="section-header">
+          <h2>Recording Comparison</h2>
+          <button id="closeCompareBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div id="compareContent"></div>
+      </div>
+
+      <div id="jobDetailView" class="stack hidden">
+        <!-- Job header + Progress -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2 id="detailTitle">—</h2>
+              <p id="detailMeta" class="subtitle">—</p>
+            </div>
+            <div class="header-badges">
+              <span id="detailStatusBadge" class="pill">—</span>
+              <span id="detailRiskBadge" class="pill hidden">—</span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="detailProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-caption">
+            <span id="detailStageLabel">—</span>
+            <span id="detailProgressPct">0%</span>
+          </div>
+          <div id="detailErrorBox" class="error-box hidden"></div>
+        </section>
+
+        <!-- Summary KPIs & Media Diagnostics -->
+        <section id="kpiStrip" class="kpi-grid hidden"></section>
+
+        <!-- Video Player + Clickable Findings -->
+        <section id="verificationSection" class="split-2 hidden">
+          <div class="card stack">
+            <div class="section-header">
+              <h3>Gameplay Replay &amp; Evidence Frame</h3>
+              <span id="currentVideoTime" class="mono">00:00</span>
+            </div>
+            <video id="replayVideo" class="video-player" controls preload="metadata"></video>
+            <div id="evidenceBox" class="evidence-box hidden">
+              <div class="section-header">
+                <span id="evidenceCaption" class="helper-text">Selected GBA Evidence Frame (480×320)</span>
+              </div>
+              <img id="evidenceImage" alt="Normalized GBA evidence frame" />
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="section-header">
+              <h3>Timestamped Strategy Findings</h3>
+              <span id="findingsCountBadge" class="pill pill-muted">0</span>
+            </div>
+            <div id="findingsList" class="findings-list"></div>
+          </div>
+        </section>
+
+        <!-- HP Timeline Chart -->
+        <section id="hpChartSection" class="card hidden">
+          <div class="section-header">
+            <h3>Battle HP Timeline <small class="helper-text">(click chart to seek video)</small></h3>
+            <select id="battleChartSelect" class="inline-select"></select>
+          </div>
+          <canvas id="hpTimelineCanvas" width="900" height="240"></canvas>
+          <div class="chart-legend">
+            <span><i class="dot dot-player"></i> Player HP %</span>
+            <span><i class="dot dot-enemy"></i> Opponent HP %</span>
+            <span><i class="dot dot-danger"></i> Red-HP Close Call Zone (&le;20%)</span>
+          </div>
+        </section>
+
+        <!-- Party Box Score + RNG Audit -->
+        <section id="tablesSection" class="split-2 hidden">
+          <div class="card stack">
+            <div class="section-header">
+              <h3>Party MVP Box Score</h3>
+              <span id="mvpBadge" class="pill pill-good hidden"></span>
+            </div>
+            <div id="partyProvenance" class="helper-text"></div>
+            <div id="boxScoreTable"></div>
+          </div>
+
+          <div class="card stack">
+            <h3>RNG &amp; Session Pacing Audit</h3>
+            <div id="rngAuditGrid" class="mini-stats"></div>
+            <h4>Scene Pacing (Video-Wide)</h4>
+            <div id="pacingGrid" class="mini-stats"></div>
+          </div>
+        </section>
+
+        <!-- LLM Coach Panel -->
+        <section id="coachSection" class="card stack hidden">
+          <div class="section-header">
+            <h3>LLM Coach Commentary</h3>
+            <div class="coach-controls">
+              <select id="rerunCoachProvider" class="inline-select">
+                <option value="ollama">Local Ollama</option>
+                <option value="openrouter">OpenRouter</option>
+              </select>
+              <input id="rerunCoachModel" type="text" class="inline-input" placeholder="Default model" />
+              <button id="rerunCoachBtn" type="button" class="btn btn-secondary btn-sm">Run / Switch Coach</button>
+            </div>
+          </div>
+          <div id="coachBody"></div>
+        </section>
+
+        <!-- Raw Battle Transcript Log (Collapsible) -->
+        <section id="transcriptSection" class="card hidden">
+          <details>
+            <summary><strong>Parsed Battle Transcript Events</strong> <span id="transcriptCount" class="helper-text"></span></summary>
+            <div id="transcriptEvents" class="transcript-list"></div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
