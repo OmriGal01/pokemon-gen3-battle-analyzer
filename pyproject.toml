@@ -1,0 +1,19 @@
+[project]
+name = "pokemon-gen3-analyzer"
+version = "0.1.0"
+description = "Video-only Pokemon Ruby/Sapphire/Emerald battle analyzer with deterministic Gen 3 strategy engine and optional LLM coaching."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pika>=1.3.2",
+    "pydantic-settings>=2.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

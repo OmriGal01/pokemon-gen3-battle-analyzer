@@ -223,3 +223,17 @@ __marimo__/
 .streamlit/secrets.toml
 
 spec.pdf
+
+# Game Analyzer runtime artifacts, recordings, databases, and model weights
+workspace/
+*.db
+*.db-shm
+*.db-wal
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+models/
+.cache/
+
