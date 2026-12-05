@@ -40,6 +40,7 @@ class MoveData(BaseModel):
     power: int | None = None
     accuracy: int | None = None
     is_status: bool = False
+    dynamic_type: bool = False
 
 
 class MatchupEvaluation(BaseModel):
@@ -191,6 +192,7 @@ def load_gen3_knowledge_base(data_dir: Path = DEFAULT_GEN3_DATA_DIR) -> Gen3Know
             power=entry["power"],
             accuracy=entry["accuracy"],
             is_status=bool(entry["is_status"]),
+            dynamic_type=bool(entry.get("dynamic_type", False)),
         )
         for name, entry in moves_raw.items()
     }

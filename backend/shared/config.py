@@ -40,10 +40,17 @@ class AppSettings(BaseSettings):
     # SecretStr prevents accidental secret exposure in logs, reprs, or error messages.
     openrouter_api_key: SecretStr | None = None
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    openrouter_model: str = "google/gemini-2.0-flash-lite-001"
+    openrouter_model: str = "mistralai/mistral-small-24b-instruct-2501"
 
     ollama_base_url: str = "http://localhost:11434/v1"
     ollama_model: str = "qwen2.5:1.5b"
+
+    @field_validator("openrouter_model", mode="before")
+    @classmethod
+    def default_blank_openrouter_model(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return "mistralai/mistral-small-24b-instruct-2501"
+        return value
 
     def get_job_directory(self, job_id: str) -> Path:
         return self.app_workspace_dir / "jobs" / job_id

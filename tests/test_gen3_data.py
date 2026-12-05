@@ -5,15 +5,30 @@ import pytest
 from backend.recognizer_worker.gen3_data import MoveCategory, load_gen3_knowledge_base
 
 
-def test_knowledge_base_loads_hoenn_dex_and_moves() -> None:
+def test_knowledge_base_loads_complete_gen3_dex_and_moves() -> None:
     kb = load_gen3_knowledge_base()
 
-    assert len(kb.species_names) >= 200
-    assert len(kb.move_names) >= 200
+    # Complete Generation 3 National Dex (Bulbasaur #1..Deoxys #386) and all 354 Gen 3 moves.
+    assert len(kb.species_names) == 386
+    assert len(kb.move_names) == 354
+
     marshtomp = kb.get_pokemon("marshtomp")
     assert marshtomp is not None
     assert marshtomp.types == ("Water", "Ground")
     assert marshtomp.base_stats.attack == 85
+
+    # Verify authentic Gen 3 historical types, stats, and move values (no Gen 4-9 leakage).
+    assert kb.get_pokemon("Clefairy").types == ("Normal",)  # type: ignore[union-attr]
+    assert kb.get_pokemon("Alakazam").base_stats.sp_defense == 85  # type: ignore[union-attr]
+    assert kb.get_pokemon("Deoxys") is not None
+    assert kb.get_move("Flamethrower").power == 95  # type: ignore[union-attr]
+    assert kb.get_move("Charm").move_type == "Normal"  # type: ignore[union-attr]
+    assert kb.get_move("Curse").move_type == "Unknown"  # type: ignore[union-attr]
+
+    weather_ball = kb.get_move("Weather Ball")
+    assert weather_ball is not None
+    assert weather_ball.dynamic_type is True
+    assert kb.get_move("Psycho Boost") is not None
 
 
 def test_gen3_type_chart_respects_authentic_gen3_rules() -> None:

@@ -14,7 +14,9 @@
     "player_nameplate": [274, 152, 456, 178],
     "battle_dialogue": [24, 236, 456, 308],
     "party_main_area": [16, 24, 464, 240],
-    "party_prompt_bar": [16, 256, 360, 308]
+    "party_prompt_bar": [16, 256, 360, 308],
+    "bag_list_panel": [220, 32, 464, 300],
+    "bag_description_box": [8, 212, 205, 312]
   },
   "party_slot_rois": [
     [16, 108, 168, 148],

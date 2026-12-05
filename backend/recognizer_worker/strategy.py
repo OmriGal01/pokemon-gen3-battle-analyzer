@@ -216,7 +216,8 @@ def _find_better_switch(
         f"{best_candidate.species} ({source_note}) hits {opponent} up to "
         f"{best_eval.best_offensive_stab_multiplier:g}x STAB and takes at most "
         f"{best_eval.worst_incoming_stab_multiplier:g}x STAB back "
-        f"(vs. {active_player}'s {current_eval.worst_incoming_stab_multiplier:g}x incoming risk)."
+        f"(vs. {active_player}'s {current_eval.best_offensive_stab_multiplier:g}x outgoing / "
+        f"{current_eval.worst_incoming_stab_multiplier:g}x incoming)."
     )
     return SwitchRecommendation(
         recommended_species=best_candidate.species,
@@ -238,7 +239,7 @@ def _check_gen3_physical_special_mismatch(
         return None
     pokemon = kb.get_pokemon(event.actor_species)
     move = kb.get_move(event.move_name)
-    if pokemon is None or move is None or move.is_status:
+    if pokemon is None or move is None or move.is_status or move.dynamic_type:
         return None
 
     category = kb.move_category(move)
@@ -456,7 +457,12 @@ def analyze_battle_strategy(
             # 1. Check move type effectiveness against the active opponent.
             move_data = knowledge.get_move(event.move_name) if event.move_name else None
             opponent_data = knowledge.get_pokemon(event.target_species) if event.target_species else None
-            if move_data is not None and not move_data.is_status and opponent_data is not None:
+            if (
+                move_data is not None
+                and not move_data.is_status
+                and not move_data.dynamic_type
+                and opponent_data is not None
+            ):
                 multiplier = knowledge.type_multiplier(move_data.move_type, opponent_data.types)
                 if multiplier >= 2.0:
                     super_effective_attacks += 1
@@ -529,12 +535,21 @@ def analyze_battle_strategy(
                         kb=knowledge,
                         rules=active_rules,
                     )
-                    detail = (
-                        f"{event.actor_species} faces {matchup_eval.worst_incoming_stab_multiplier:g}x "
-                        f"incoming STAB risk from {event.target_species}."
-                    )
-                    if switch_rec is not None:
-                        detail += f" Safer switch: {switch_rec.reason}"
+                    out_mult = matchup_eval.best_offensive_stab_multiplier
+                    in_mult = matchup_eval.worst_incoming_stab_multiplier
+                    if in_mult >= active_rules.risky_incoming_stab_multiplier:
+                        detail = (
+                            f"{event.actor_species} faces {in_mult:g}x incoming STAB risk "
+                            f"from {event.target_species} (while hitting {out_mult:g}x STAB back)."
+                        )
+                    else:
+                        offense_note = (
+                            "blocked (0x)" if out_mult == 0.0 else f"resisted ({out_mult:g}x)"
+                        )
+                        detail = (
+                            f"{event.actor_species}'s STAB is {offense_note} against "
+                            f"{event.target_species}, while taking {in_mult:g}x STAB back."
+                        )
                     findings.append(
                         StrategyFinding(
                             battle_index=battle.battle_index,

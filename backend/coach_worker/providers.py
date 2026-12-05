@@ -259,6 +259,19 @@ class OpenAICompatibleCoachProvider:
             response = client.post(endpoint, headers=headers, json=request_body)
             response.raise_for_status()
             data = response.json()
+        except httpx.HTTPStatusError as exc:
+            # Surface the provider's JSON error message without exposing Authorization headers.
+            api_detail = ""
+            try:
+                err_json = exc.response.json()
+                if isinstance(err_json, dict) and isinstance(err_json.get("error"), dict):
+                    api_detail = str(err_json["error"].get("message", "")).strip()
+            except Exception:
+                api_detail = exc.response.text.strip()[:200]
+            suffix = f" — {api_detail}" if api_detail else ""
+            raise CoachProviderError(
+                f"{self._provider.value} request failed (HTTP {exc.response.status_code}){suffix}"
+            ) from exc
         except httpx.HTTPError as exc:
             # Never include Authorization headers or secrets in surfaced error messages.
             raise CoachProviderError(

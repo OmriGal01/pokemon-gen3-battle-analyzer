@@ -23,11 +23,15 @@ ENEMY_HP_BAR_ROI = _UI_LAYOUT.enemy_hp_bar
 PLAYER_HP_BAR_ROI = _UI_LAYOUT.player_hp_bar
 PARTY_MAIN_AREA_ROI = _UI_LAYOUT.party_main_area
 PARTY_PROMPT_BAR_ROI = _UI_LAYOUT.party_prompt_bar
+BAG_LIST_PANEL_ROI = _UI_LAYOUT.bag_list_panel
+BAG_DESCRIPTION_BOX_ROI = _UI_LAYOUT.bag_description_box
 
 
 class SceneLabel(StrEnum):
     BATTLE = "battle"
     PARTY_MENU = "party_menu"
+    BAG_MENU = "bag_menu"
+    TRANSITION = "transition"
     OVERWORLD = "overworld"
 
 
@@ -110,28 +114,74 @@ def _has_hp_bar_color(roi_bgr: np.ndarray) -> bool:
     return float((green | yellow | red).mean()) >= 0.08
 
 
-def _fraction_party_teal(roi_bgr: np.ndarray) -> float:
-    """Measure the saturated cyan/teal backdrop characteristic of the Gen 3 Party screen."""
+def _fraction_party_backdrop(roi_bgr: np.ndarray) -> float:
+    """Measure either R/S cyan-teal or Emerald olive-green + sky-blue party-menu pixels."""
     b, g, r = cv2.split(roi_bgr)
     b_i, g_i, r_i = b.astype(int), g.astype(int), r.astype(int)
-    party_teal = (
+    rs_teal = (
         (b_i >= 110)
         & (g_i >= 100)
         & (r_i <= 90)
         & (b_i - r_i >= 45)
         & (g_i - r_i >= 35)
     )
-    return float(party_teal.mean())
+    emerald_olive = (
+        (g_i >= 135)
+        & (g_i <= 215)
+        & (r_i >= 120)
+        & (r_i <= 200)
+        & (b_i >= 50)
+        & (b_i <= 140)
+        & (g_i - b_i >= 35)
+        & (r_i - b_i >= 25)
+    )
+    emerald_blue_card = (
+        (b_i >= 165)
+        & (g_i >= 105)
+        & (r_i <= 135)
+        & (b_i - r_i >= 45)
+    )
+    return float((rs_teal | emerald_olive | emerald_blue_card).mean())
+
+
+def _fraction_warm_bag_cream(roi_bgr: np.ndarray) -> float:
+    """Measure the warm yellow-cream parchment of the Gen 3 Bag item list (excluding neutral white)."""
+    b, g, r = cv2.split(roi_bgr)
+    b_i, g_i, r_i = b.astype(int), g.astype(int), r.astype(int)
+    warm_cream = (
+        (r_i >= 215)
+        & (g_i >= 210)
+        & (b_i >= 120)
+        & (b_i <= 230)
+        & (r_i - b_i >= 20)
+        & (g_i - b_i >= 18)
+    )
+    return float(warm_cream.mean())
+
+
+def _is_bag_menu_frame(frame: np.ndarray) -> bool:
+    """Detect the Gen 3 Bag screen: warm cream item list, white description box, colorful bag panel."""
+    right_cream = _fraction_warm_bag_cream(_crop_roi(frame, BAG_LIST_PANEL_ROI))
+    desc_white = _fraction_white_panel(_crop_roi(frame, BAG_DESCRIPTION_BOX_ROI))
+    # Top-left holds striped blue/purple backdrop + backpack sprite, never a flat neutral white floor.
+    bag_art = frame[50:200, 10:205]
+    channel_spread = bag_art.max(axis=2).astype(int) - bag_art.min(axis=2).astype(int)
+    saturated_art = float((channel_spread >= 35).mean())
+    return right_cream >= 0.55 and desc_white >= 0.50 and saturated_art >= 0.50
 
 
 def classify_normalized_frame(frame: np.ndarray) -> tuple[SceneLabel, float, float]:
-    """Classify a canonical 480x320 GBA frame into BATTLE, PARTY_MENU, or OVERWORLD."""
+    """Classify a canonical 480x320 GBA frame into BATTLE, PARTY_MENU, BAG_MENU, TRANSITION, or OVERWORLD."""
     if frame.shape[0] != CANONICAL_GBA_HEIGHT or frame.shape[1] != CANONICAL_GBA_WIDTH:
         frame = cv2.resize(
             frame,
             (CANONICAL_GBA_WIDTH, CANONICAL_GBA_HEIGHT),
             interpolation=cv2.INTER_AREA,
         )
+
+    # GBA fade-to-black frames occur between Battle <-> Bag <-> Party screens.
+    if float(frame.mean()) < 40.0:
+        return SceneLabel.TRANSITION, 0.0, 0.0
 
     enemy_card = _fraction_cream_card(_crop_roi(frame, ENEMY_HUD_CARD_ROI))
     player_card = _fraction_cream_card(_crop_roi(frame, PLAYER_HUD_CARD_ROI))
@@ -167,7 +217,7 @@ def classify_normalized_frame(frame: np.ndarray) -> tuple[SceneLabel, float, flo
         battle_score += 0.15
     battle_confidence = round(min(1.0, battle_score), 3)
 
-    party_backdrop = _fraction_party_teal(_crop_roi(frame, PARTY_MAIN_AREA_ROI))
+    party_backdrop = _fraction_party_backdrop(_crop_roi(frame, PARTY_MAIN_AREA_ROI))
     party_prompt = _fraction_white_panel(_crop_roi(frame, PARTY_PROMPT_BAR_ROI))
     party_score = 0.0
     if party_backdrop >= 0.40:
@@ -183,6 +233,8 @@ def classify_normalized_frame(frame: np.ndarray) -> tuple[SceneLabel, float, flo
         return SceneLabel.BATTLE, battle_confidence, party_confidence
     if party_confidence >= 0.70:
         return SceneLabel.PARTY_MENU, battle_confidence, party_confidence
+    if _is_bag_menu_frame(frame):
+        return SceneLabel.BAG_MENU, battle_confidence, party_confidence
     return SceneLabel.OVERWORLD, battle_confidence, party_confidence
 
 
@@ -192,16 +244,38 @@ def segment_scene_intervals(
     target_scene: SceneLabel,
     max_gap_seconds: float = 4.0,
     min_duration_seconds: float = 1.0,
+    bridge_scenes: Sequence[SceneLabel] = (),
+    max_bridge_gap_seconds: float = 30.0,
 ) -> list[SceneInterval]:
-    """Group matching frames into contiguous intervals, bridging brief animation/fade gaps."""
+    """Group matching frames into contiguous intervals, bridging brief fades and in-battle menus."""
     matching = [frame for frame in frames if frame.scene == target_scene]
     if not matching:
         return []
 
+    bridge_set = set(bridge_scenes)
+    frames_by_index = {frame.index: frame for frame in frames}
+
     raw_groups: list[list[ClassifiedFrame]] = [[matching[0]]]
     for frame in matching[1:]:
         previous = raw_groups[-1][-1]
-        if frame.timestamp_seconds - previous.timestamp_seconds <= max_gap_seconds:
+        gap_seconds = frame.timestamp_seconds - previous.timestamp_seconds
+        should_merge = gap_seconds <= max_gap_seconds
+
+        if not should_merge and bridge_set and gap_seconds <= max_bridge_gap_seconds:
+            between = [
+                frames_by_index[idx]
+                for idx in range(previous.index + 1, frame.index)
+                if idx in frames_by_index
+            ]
+            visible_between = [f for f in between if f.scene != SceneLabel.TRANSITION]
+            if visible_between:
+                menu_count = sum(1 for f in visible_between if f.scene in bridge_set)
+                menu_fraction = menu_count / len(visible_between)
+                # Exclude black screen fades from the denominator so fast Battle -> Bag -> Party -> Battle
+                # trips stay in one continuous battle while genuine overworld walks still split.
+                should_merge = menu_count >= 1 and menu_fraction >= 0.40
+
+        if should_merge:
             raw_groups[-1].append(frame)
         else:
             raw_groups.append([frame])

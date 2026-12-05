@@ -274,7 +274,12 @@ select:focus {
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.55rem;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+  padding: 0.22rem 0.58rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -339,6 +344,8 @@ select:focus {
 }
 
 .job-item-title {
+  flex: 1;
+  min-width: 0;
   font-weight: 600;
   font-size: 0.88rem;
   overflow: hidden;

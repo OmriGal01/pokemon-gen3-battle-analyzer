@@ -10,6 +10,8 @@ import numpy as np
 import pytest
 
 from backend.media_worker.segmentation import (
+    BAG_DESCRIPTION_BOX_ROI,
+    BAG_LIST_PANEL_ROI,
     BATTLE_BOTTOM_LEFT_ROI,
     BATTLE_BOTTOM_RIGHT_ROI,
     ENEMY_HP_BAR_ROI,
@@ -122,6 +124,57 @@ def test_classify_normalized_frame_recognizes_emerald_teal_and_rejects_overworld
     ow_scene, ow_conf, _ = classify_normalized_frame(overworld_speech)
     assert ow_scene == SceneLabel.OVERWORLD
     assert ow_conf < 0.6
+
+
+def test_classify_normalized_frame_detects_emerald_party_and_bag_menus_and_bridges_battle() -> None:
+    # Emerald Party Menu: olive-green stripes + sky-blue party cards + white prompt box.
+    emerald_party = np.full((CANONICAL_GBA_HEIGHT, CANONICAL_GBA_WIDTH, 3), (88, 175, 165), dtype=np.uint8)
+    _fill_roi(emerald_party, (180, 30, 450, 140), (200, 145, 70))
+    _fill_roi(emerald_party, PARTY_PROMPT_BAR_ROI, (248, 248, 248))
+    party_scene, _, _ = classify_normalized_frame(emerald_party)
+    assert party_scene == SceneLabel.PARTY_MENU
+
+    # Gen 3 Bag Screen: large cream item list on right + white description box on bottom-left.
+    bag_screen = np.full((CANONICAL_GBA_HEIGHT, CANONICAL_GBA_WIDTH, 3), (220, 120, 190), dtype=np.uint8)
+    _fill_roi(bag_screen, BAG_LIST_PANEL_ROI, (216, 248, 248))
+    _fill_roi(bag_screen, BAG_DESCRIPTION_BOX_ROI, (248, 248, 248))
+    bag_scene, _, _ = classify_normalized_frame(bag_screen)
+    assert bag_scene == SceneLabel.BAG_MENU
+
+    # Black fade-to-black screen between Battle <-> Bag <-> Party is classified as TRANSITION.
+    fade_frame = np.full((CANONICAL_GBA_HEIGHT, CANONICAL_GBA_WIDTH, 3), 10, dtype=np.uint8)
+    fade_scene, _, _ = classify_normalized_frame(fade_frame)
+    assert fade_scene == SceneLabel.TRANSITION
+
+    # Opening Bag -> Party Menu surrounded by black fades for 9s mid-battle must stay ONE
+    # continuous battle, whereas 10s of genuine OVERWORLD walking must split into TWO battles.
+    frames = [
+        ClassifiedFrame(index=0, timestamp_seconds=0.0, normalized_image_path="f0.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+        ClassifiedFrame(index=1, timestamp_seconds=1.0, normalized_image_path="f1.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+        ClassifiedFrame(index=2, timestamp_seconds=2.0, normalized_image_path="f2.png", scene=SceneLabel.TRANSITION, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=3, timestamp_seconds=3.0, normalized_image_path="f3.png", scene=SceneLabel.BAG_MENU, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=4, timestamp_seconds=4.5, normalized_image_path="f4.png", scene=SceneLabel.TRANSITION, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=5, timestamp_seconds=5.5, normalized_image_path="f5.png", scene=SceneLabel.OVERWORLD, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=6, timestamp_seconds=7.0, normalized_image_path="f6.png", scene=SceneLabel.PARTY_MENU, battle_confidence=0.0, party_menu_confidence=0.9),
+        ClassifiedFrame(index=7, timestamp_seconds=8.5, normalized_image_path="f7.png", scene=SceneLabel.TRANSITION, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=8, timestamp_seconds=10.0, normalized_image_path="f8.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+        ClassifiedFrame(index=9, timestamp_seconds=11.0, normalized_image_path="f9.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+        # Genuine 10s overworld walk between two separate battles
+        ClassifiedFrame(index=10, timestamp_seconds=15.0, normalized_image_path="f10.png", scene=SceneLabel.OVERWORLD, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=11, timestamp_seconds=18.0, normalized_image_path="f11.png", scene=SceneLabel.OVERWORLD, battle_confidence=0.0, party_menu_confidence=0.0),
+        ClassifiedFrame(index=12, timestamp_seconds=22.0, normalized_image_path="f12.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+        ClassifiedFrame(index=13, timestamp_seconds=23.0, normalized_image_path="f13.png", scene=SceneLabel.BATTLE, battle_confidence=0.9, party_menu_confidence=0.0),
+    ]
+    intervals = segment_scene_intervals(
+        frames,
+        target_scene=SceneLabel.BATTLE,
+        max_gap_seconds=4.0,
+        bridge_scenes=(SceneLabel.BAG_MENU, SceneLabel.PARTY_MENU),
+        max_bridge_gap_seconds=30.0,
+    )
+    assert len(intervals) == 2
+    assert (intervals[0].start_seconds, intervals[0].end_seconds) == (0.0, 11.0)
+    assert (intervals[1].start_seconds, intervals[1].end_seconds) == (22.0, 23.0)
 
 
 def test_segment_scene_intervals_bridges_brief_animation_flash_mid_battle() -> None:

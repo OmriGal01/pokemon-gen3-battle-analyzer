@@ -214,3 +214,54 @@ def test_strategy_engine_flags_risky_low_hp_stay_in_against_faster_opponent() ->
     report = analyze_battle_strategy(transcript)
     categories = [f.category for f in report.battles[0].findings]
     assert FindingCategory.RISKY_LOW_HP_STAY_IN in categories
+
+
+def test_strategy_engine_explains_blocked_stab_without_duplication_and_skips_dynamic_type_moves() -> None:
+    transcript = BattleTranscript(
+        job_id="job-winona",
+        ocr_engine="tesseract",
+        observed_party=[
+            ObservedPartyMember(species="Trapinch", level=30, first_seen_seconds=5.0, observed_from="battle"),
+            ObservedPartyMember(species="Sharpedo", level=32, first_seen_seconds=20.0, observed_from="battle"),
+            ObservedPartyMember(species="Castform", level=32, first_seen_seconds=40.0, observed_from="battle"),
+        ],
+        battles=[
+            BattleRecord(
+                battle_index=1,
+                start_seconds=1.0,
+                end_seconds=60.0,
+                events=[
+                    # Ground-type Trapinch cannot hit Flying-type Swablu with Ground STAB (0x outgoing / 1x incoming).
+                    _make_event(
+                        ts=10.0,
+                        event_type=BattleEventType.MOVE_USED,
+                        actor="Trapinch",
+                        target="Swablu",
+                        move="Bite",
+                    ),
+                    # Castform using Weather Ball (dynamic type under weather) into Altaria must NOT be flagged as resisted.
+                    _make_event(
+                        ts=45.0,
+                        event_type=BattleEventType.MOVE_USED,
+                        actor="Castform",
+                        target="Altaria",
+                        move="Weather Ball",
+                    ),
+                ],
+                hp_timeline=[],
+            )
+        ],
+        transcript_hash="hash-winona",
+    )
+
+    report = analyze_battle_strategy(transcript)
+    findings = report.battles[0].findings
+
+    matchup = next(f for f in findings if f.category == FindingCategory.SUBOPTIMAL_MATCHUP)
+    assert "0x" in matchup.detail
+    assert "Safer switch:" not in matchup.detail
+    assert matchup.switch_recommendation is not None
+    assert "0x outgoing / 1x incoming" in matchup.switch_recommendation.reason
+
+    suboptimal_moves = [f for f in findings if f.category == FindingCategory.SUBOPTIMAL_MOVE]
+    assert suboptimal_moves == []

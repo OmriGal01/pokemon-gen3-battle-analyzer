@@ -1,240 +1,2128 @@
 {
-  "Absorb": { "type": "Grass", "power": 20, "accuracy": 100, "is_status": false },
-  "Acid": { "type": "Poison", "power": 40, "accuracy": 100, "is_status": false },
-  "Aerial Ace": { "type": "Flying", "power": 60, "accuracy": null, "is_status": false },
-  "Agility": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Air Cutter": { "type": "Flying", "power": 55, "accuracy": 95, "is_status": false },
-  "Amnesia": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "AncientPower": { "type": "Rock", "power": 60, "accuracy": 100, "is_status": false },
-  "Arm Thrust": { "type": "Fighting", "power": 15, "accuracy": 100, "is_status": false },
-  "Astonish": { "type": "Ghost", "power": 30, "accuracy": 100, "is_status": false },
-  "Attract": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Aurora Beam": { "type": "Ice", "power": 65, "accuracy": 100, "is_status": false },
-  "Belly Drum": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Bide": { "type": "Normal", "power": null, "accuracy": null, "is_status": false },
-  "Bind": { "type": "Normal", "power": 15, "accuracy": 75, "is_status": false },
-  "Bite": { "type": "Dark", "power": 60, "accuracy": 100, "is_status": false },
-  "Blaze Kick": { "type": "Fire", "power": 85, "accuracy": 90, "is_status": false },
-  "Blizzard": { "type": "Ice", "power": 120, "accuracy": 70, "is_status": false },
-  "Body Slam": { "type": "Normal", "power": 85, "accuracy": 100, "is_status": false },
-  "Bounce": { "type": "Flying", "power": 85, "accuracy": 85, "is_status": false },
-  "Brick Break": { "type": "Fighting", "power": 75, "accuracy": 100, "is_status": false },
-  "Bubble": { "type": "Water", "power": 20, "accuracy": 100, "is_status": false },
-  "BubbleBeam": { "type": "Water", "power": 65, "accuracy": 100, "is_status": false },
-  "Bulk Up": { "type": "Fighting", "power": null, "accuracy": null, "is_status": true },
-  "Bullet Seed": { "type": "Grass", "power": 10, "accuracy": 100, "is_status": false },
-  "Calm Mind": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Charm": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Confuse Ray": { "type": "Ghost", "power": null, "accuracy": 100, "is_status": true },
-  "Confusion": { "type": "Psychic", "power": 50, "accuracy": 100, "is_status": false },
-  "Cosmic Power": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Counter": { "type": "Fighting", "power": null, "accuracy": 100, "is_status": false },
-  "Covet": { "type": "Normal", "power": 40, "accuracy": 100, "is_status": false },
-  "Crabhammer": { "type": "Water", "power": 90, "accuracy": 85, "is_status": false },
-  "Cross Chop": { "type": "Fighting", "power": 100, "accuracy": 80, "is_status": false },
-  "Crunch": { "type": "Dark", "power": 80, "accuracy": 100, "is_status": false },
-  "Crush Claw": { "type": "Normal", "power": 75, "accuracy": 95, "is_status": false },
-  "Curse": { "type": "Unknown", "power": null, "accuracy": null, "is_status": true },
-  "Cut": { "type": "Normal", "power": 50, "accuracy": 95, "is_status": false },
-  "Defense Curl": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Destiny Bond": { "type": "Ghost", "power": null, "accuracy": null, "is_status": true },
-  "Detect": { "type": "Fighting", "power": null, "accuracy": null, "is_status": true },
-  "Dig": { "type": "Ground", "power": 60, "accuracy": 100, "is_status": false },
-  "Dive": { "type": "Water", "power": 60, "accuracy": 100, "is_status": false },
-  "Double-Edge": { "type": "Normal", "power": 120, "accuracy": 100, "is_status": false },
-  "Double Kick": { "type": "Fighting", "power": 30, "accuracy": 100, "is_status": false },
-  "Double Team": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Dragon Claw": { "type": "Dragon", "power": 80, "accuracy": 100, "is_status": false },
-  "Dragon Dance": { "type": "Dragon", "power": null, "accuracy": null, "is_status": true },
-  "DragonBreath": { "type": "Dragon", "power": 60, "accuracy": 100, "is_status": false },
-  "Drill Peck": { "type": "Flying", "power": 80, "accuracy": 100, "is_status": false },
-  "DynamicPunch": { "type": "Fighting", "power": 100, "accuracy": 50, "is_status": false },
-  "Earthquake": { "type": "Ground", "power": 100, "accuracy": 100, "is_status": false },
-  "Ember": { "type": "Fire", "power": 40, "accuracy": 100, "is_status": false },
-  "Encore": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Endeavor": { "type": "Normal", "power": null, "accuracy": 100, "is_status": false },
-  "Endure": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Eruption": { "type": "Fire", "power": 150, "accuracy": 100, "is_status": false },
-  "Explosion": { "type": "Normal", "power": 250, "accuracy": 100, "is_status": false },
-  "ExtremeSpeed": { "type": "Normal", "power": 80, "accuracy": 100, "is_status": false },
-  "Facade": { "type": "Normal", "power": 70, "accuracy": 100, "is_status": false },
-  "Faint Attack": { "type": "Dark", "power": 60, "accuracy": null, "is_status": false },
-  "Fake Out": { "type": "Normal", "power": 40, "accuracy": 100, "is_status": false },
-  "FeatherDance": { "type": "Flying", "power": null, "accuracy": 100, "is_status": true },
-  "Fire Blast": { "type": "Fire", "power": 120, "accuracy": 85, "is_status": false },
-  "Fire Punch": { "type": "Fire", "power": 75, "accuracy": 100, "is_status": false },
-  "Fire Spin": { "type": "Fire", "power": 15, "accuracy": 70, "is_status": false },
-  "Fissure": { "type": "Ground", "power": null, "accuracy": 30, "is_status": false },
-  "Flail": { "type": "Normal", "power": null, "accuracy": 100, "is_status": false },
-  "Flame Wheel": { "type": "Fire", "power": 60, "accuracy": 100, "is_status": false },
-  "Flamethrower": { "type": "Fire", "power": 95, "accuracy": 100, "is_status": false },
-  "Flash": { "type": "Normal", "power": null, "accuracy": 70, "is_status": true },
-  "Flatter": { "type": "Dark", "power": null, "accuracy": 100, "is_status": true },
-  "Fly": { "type": "Flying", "power": 70, "accuracy": 95, "is_status": false },
-  "Focus Energy": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Focus Punch": { "type": "Fighting", "power": 150, "accuracy": 100, "is_status": false },
-  "Fury Attack": { "type": "Normal", "power": 15, "accuracy": 85, "is_status": false },
-  "Fury Cutter": { "type": "Bug", "power": 10, "accuracy": 95, "is_status": false },
-  "Fury Swipes": { "type": "Normal", "power": 18, "accuracy": 80, "is_status": false },
-  "Future Sight": { "type": "Psychic", "power": 80, "accuracy": 90, "is_status": false },
-  "Giga Drain": { "type": "Grass", "power": 60, "accuracy": 100, "is_status": false },
-  "Growl": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Growth": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Guillotine": { "type": "Normal", "power": null, "accuracy": 30, "is_status": false },
-  "Gust": { "type": "Flying", "power": 40, "accuracy": 100, "is_status": false },
-  "Hail": { "type": "Ice", "power": null, "accuracy": null, "is_status": true },
-  "Harden": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Haze": { "type": "Ice", "power": null, "accuracy": null, "is_status": true },
-  "Headbutt": { "type": "Normal", "power": 70, "accuracy": 100, "is_status": false },
-  "Heat Wave": { "type": "Fire", "power": 100, "accuracy": 90, "is_status": false },
-  "Helping Hand": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Hi Jump Kick": { "type": "Fighting", "power": 85, "accuracy": 90, "is_status": false },
-  "Hidden Power": { "type": "Normal", "power": null, "accuracy": 100, "is_status": false },
-  "Horn Attack": { "type": "Normal", "power": 65, "accuracy": 100, "is_status": false },
-  "Horn Drill": { "type": "Normal", "power": null, "accuracy": 30, "is_status": false },
-  "Howl": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Hydro Pump": { "type": "Water", "power": 120, "accuracy": 80, "is_status": false },
-  "Hyper Beam": { "type": "Normal", "power": 150, "accuracy": 90, "is_status": false },
-  "Hyper Voice": { "type": "Normal", "power": 90, "accuracy": 100, "is_status": false },
-  "Hypnosis": { "type": "Psychic", "power": null, "accuracy": 60, "is_status": true },
-  "Ice Ball": { "type": "Ice", "power": 30, "accuracy": 90, "is_status": false },
-  "Ice Beam": { "type": "Ice", "power": 95, "accuracy": 100, "is_status": false },
-  "Ice Punch": { "type": "Ice", "power": 75, "accuracy": 100, "is_status": false },
-  "Icicle Spear": { "type": "Ice", "power": 10, "accuracy": 100, "is_status": false },
-  "Icy Wind": { "type": "Ice", "power": 55, "accuracy": 95, "is_status": false },
-  "Ingrain": { "type": "Grass", "power": null, "accuracy": null, "is_status": true },
-  "Iron Defense": { "type": "Steel", "power": null, "accuracy": null, "is_status": true },
-  "Iron Tail": { "type": "Steel", "power": 100, "accuracy": 75, "is_status": false },
-  "Karate Chop": { "type": "Fighting", "power": 50, "accuracy": 100, "is_status": false },
-  "Knock Off": { "type": "Dark", "power": 20, "accuracy": 100, "is_status": false },
-  "Leaf Blade": { "type": "Grass", "power": 70, "accuracy": 100, "is_status": false },
-  "Leech Life": { "type": "Bug", "power": 20, "accuracy": 100, "is_status": false },
-  "Leech Seed": { "type": "Grass", "power": null, "accuracy": 90, "is_status": true },
-  "Leer": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Lick": { "type": "Ghost", "power": 20, "accuracy": 100, "is_status": false },
-  "Light Screen": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Low Kick": { "type": "Fighting", "power": null, "accuracy": 100, "is_status": false },
-  "Mach Punch": { "type": "Fighting", "power": 40, "accuracy": 100, "is_status": false },
-  "Magical Leaf": { "type": "Grass", "power": 60, "accuracy": null, "is_status": false },
-  "Magnitude": { "type": "Ground", "power": null, "accuracy": 100, "is_status": false },
-  "Mean Look": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Mega Drain": { "type": "Grass", "power": 40, "accuracy": 100, "is_status": false },
-  "Mega Kick": { "type": "Normal", "power": 120, "accuracy": 75, "is_status": false },
-  "Mega Punch": { "type": "Normal", "power": 80, "accuracy": 85, "is_status": false },
-  "Megahorn": { "type": "Bug", "power": 120, "accuracy": 85, "is_status": false },
-  "Metal Claw": { "type": "Steel", "power": 50, "accuracy": 95, "is_status": false },
-  "Metal Sound": { "type": "Steel", "power": null, "accuracy": 85, "is_status": true },
-  "Meteor Mash": { "type": "Steel", "power": 100, "accuracy": 85, "is_status": false },
-  "Mirror Coat": { "type": "Psychic", "power": null, "accuracy": 100, "is_status": false },
-  "Moonlight": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Mud Shot": { "type": "Ground", "power": 55, "accuracy": 95, "is_status": false },
-  "Mud-Slap": { "type": "Ground", "power": 20, "accuracy": 100, "is_status": false },
-  "Muddy Water": { "type": "Water", "power": 95, "accuracy": 85, "is_status": false },
-  "Needle Arm": { "type": "Grass", "power": 60, "accuracy": 100, "is_status": false },
-  "Night Shade": { "type": "Ghost", "power": null, "accuracy": 100, "is_status": false },
-  "Outrage": { "type": "Dragon", "power": 90, "accuracy": 100, "is_status": false },
-  "Overheat": { "type": "Fire", "power": 140, "accuracy": 90, "is_status": false },
-  "Peck": { "type": "Flying", "power": 35, "accuracy": 100, "is_status": false },
-  "Perish Song": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Petal Dance": { "type": "Grass", "power": 70, "accuracy": 100, "is_status": false },
-  "Pin Missile": { "type": "Bug", "power": 14, "accuracy": 85, "is_status": false },
-  "Poison Fang": { "type": "Poison", "power": 50, "accuracy": 100, "is_status": false },
-  "Poison Powder": { "type": "Poison", "power": null, "accuracy": 75, "is_status": true },
-  "Poison Sting": { "type": "Poison", "power": 15, "accuracy": 100, "is_status": false },
-  "Poison Tail": { "type": "Poison", "power": 50, "accuracy": 100, "is_status": false },
-  "Pound": { "type": "Normal", "power": 40, "accuracy": 100, "is_status": false },
-  "Powder Snow": { "type": "Ice", "power": 40, "accuracy": 100, "is_status": false },
-  "Protect": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Psybeam": { "type": "Psychic", "power": 65, "accuracy": 100, "is_status": false },
-  "Psychic": { "type": "Psychic", "power": 90, "accuracy": 100, "is_status": false },
-  "Pursuit": { "type": "Dark", "power": 40, "accuracy": 100, "is_status": false },
-  "Quick Attack": { "type": "Normal", "power": 40, "accuracy": 100, "is_status": false },
-  "Rain Dance": { "type": "Water", "power": null, "accuracy": null, "is_status": true },
-  "Rapid Spin": { "type": "Normal", "power": 20, "accuracy": 100, "is_status": false },
-  "Razor Leaf": { "type": "Grass", "power": 55, "accuracy": 95, "is_status": false },
-  "Recover": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Reflect": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Rest": { "type": "Psychic", "power": null, "accuracy": null, "is_status": true },
-  "Return": { "type": "Normal", "power": null, "accuracy": 100, "is_status": false },
-  "Revenge": { "type": "Fighting", "power": 60, "accuracy": 100, "is_status": false },
-  "Reversal": { "type": "Fighting", "power": null, "accuracy": 100, "is_status": false },
-  "Roar": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Rock Blast": { "type": "Rock", "power": 25, "accuracy": 80, "is_status": false },
-  "Rock Slide": { "type": "Rock", "power": 75, "accuracy": 90, "is_status": false },
-  "Rock Smash": { "type": "Fighting", "power": 20, "accuracy": 100, "is_status": false },
-  "Rock Throw": { "type": "Rock", "power": 50, "accuracy": 90, "is_status": false },
-  "Rock Tomb": { "type": "Rock", "power": 50, "accuracy": 80, "is_status": false },
-  "Rollout": { "type": "Rock", "power": 30, "accuracy": 90, "is_status": false },
-  "Safeguard": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Sand-Attack": { "type": "Ground", "power": null, "accuracy": 100, "is_status": true },
-  "Sand Tomb": { "type": "Ground", "power": 15, "accuracy": 70, "is_status": false },
-  "Sandstorm": { "type": "Rock", "power": null, "accuracy": null, "is_status": true },
-  "Scary Face": { "type": "Normal", "power": null, "accuracy": 90, "is_status": true },
-  "Scratch": { "type": "Normal", "power": 40, "accuracy": 100, "is_status": false },
-  "Screech": { "type": "Normal", "power": null, "accuracy": 85, "is_status": true },
-  "Secret Power": { "type": "Normal", "power": 70, "accuracy": 100, "is_status": false },
-  "Seismic Toss": { "type": "Fighting", "power": null, "accuracy": 100, "is_status": false },
-  "Selfdestruct": { "type": "Normal", "power": 200, "accuracy": 100, "is_status": false },
-  "Shadow Ball": { "type": "Ghost", "power": 80, "accuracy": 100, "is_status": false },
-  "Shadow Punch": { "type": "Ghost", "power": 60, "accuracy": null, "is_status": false },
-  "Sheer Cold": { "type": "Ice", "power": null, "accuracy": 30, "is_status": false },
-  "Shock Wave": { "type": "Electric", "power": 60, "accuracy": null, "is_status": false },
-  "Signal Beam": { "type": "Bug", "power": 75, "accuracy": 100, "is_status": false },
-  "Silver Wind": { "type": "Bug", "power": 60, "accuracy": 100, "is_status": false },
-  "Sing": { "type": "Normal", "power": null, "accuracy": 55, "is_status": true },
-  "Sky Uppercut": { "type": "Fighting", "power": 85, "accuracy": 90, "is_status": false },
-  "Slack Off": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Slam": { "type": "Normal", "power": 80, "accuracy": 75, "is_status": false },
-  "Slash": { "type": "Normal", "power": 70, "accuracy": 100, "is_status": false },
-  "Sleep Powder": { "type": "Grass", "power": null, "accuracy": 75, "is_status": true },
-  "Sleep Talk": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Sludge": { "type": "Poison", "power": 65, "accuracy": 100, "is_status": false },
-  "Sludge Bomb": { "type": "Poison", "power": 90, "accuracy": 100, "is_status": false },
-  "Smokescreen": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "SolarBeam": { "type": "Grass", "power": 120, "accuracy": 100, "is_status": false },
-  "SonicBoom": { "type": "Normal", "power": null, "accuracy": 90, "is_status": false },
-  "Spark": { "type": "Electric", "power": 65, "accuracy": 100, "is_status": false },
-  "Spikes": { "type": "Ground", "power": null, "accuracy": null, "is_status": true },
-  "Spore": { "type": "Grass", "power": null, "accuracy": 100, "is_status": true },
-  "Steel Wing": { "type": "Steel", "power": 70, "accuracy": 90, "is_status": false },
-  "Stomp": { "type": "Normal", "power": 65, "accuracy": 100, "is_status": false },
-  "Strength": { "type": "Normal", "power": 80, "accuracy": 100, "is_status": false },
-  "String Shot": { "type": "Bug", "power": null, "accuracy": 95, "is_status": true },
-  "Stun Spore": { "type": "Grass", "power": null, "accuracy": 75, "is_status": true },
-  "Substitute": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Sunny Day": { "type": "Fire", "power": null, "accuracy": null, "is_status": true },
-  "Supersonic": { "type": "Normal", "power": null, "accuracy": 55, "is_status": true },
-  "Surf": { "type": "Water", "power": 95, "accuracy": 100, "is_status": false },
-  "Swagger": { "type": "Normal", "power": null, "accuracy": 90, "is_status": true },
-  "Swift": { "type": "Normal", "power": 60, "accuracy": null, "is_status": false },
-  "Swords Dance": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Synthesis": { "type": "Grass", "power": null, "accuracy": null, "is_status": true },
-  "Tackle": { "type": "Normal", "power": 35, "accuracy": 95, "is_status": false },
-  "Tail Whip": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Take Down": { "type": "Normal", "power": 90, "accuracy": 85, "is_status": false },
-  "Taunt": { "type": "Dark", "power": null, "accuracy": 100, "is_status": true },
-  "Thief": { "type": "Dark", "power": 40, "accuracy": 100, "is_status": false },
-  "Thrash": { "type": "Normal", "power": 90, "accuracy": 100, "is_status": false },
-  "Thunder": { "type": "Electric", "power": 120, "accuracy": 70, "is_status": false },
-  "Thunder Wave": { "type": "Electric", "power": null, "accuracy": 100, "is_status": true },
-  "Thunderbolt": { "type": "Electric", "power": 95, "accuracy": 100, "is_status": false },
-  "ThunderPunch": { "type": "Electric", "power": 75, "accuracy": 100, "is_status": false },
-  "ThunderShock": { "type": "Electric", "power": 40, "accuracy": 100, "is_status": false },
-  "Torment": { "type": "Dark", "power": null, "accuracy": 100, "is_status": true },
-  "Toxic": { "type": "Poison", "power": null, "accuracy": 85, "is_status": true },
-  "Tri Attack": { "type": "Normal", "power": 80, "accuracy": 100, "is_status": false },
-  "Twister": { "type": "Dragon", "power": 40, "accuracy": 100, "is_status": false },
-  "Uproar": { "type": "Normal", "power": 50, "accuracy": 100, "is_status": false },
-  "Vital Throw": { "type": "Fighting", "power": 70, "accuracy": null, "is_status": false },
-  "Water Gun": { "type": "Water", "power": 40, "accuracy": 100, "is_status": false },
-  "Water Pulse": { "type": "Water", "power": 60, "accuracy": 100, "is_status": false },
-  "Water Spout": { "type": "Water", "power": 150, "accuracy": 100, "is_status": false },
-  "Waterfall": { "type": "Water", "power": 80, "accuracy": 100, "is_status": false },
-  "Whirlpool": { "type": "Water", "power": 15, "accuracy": 70, "is_status": false },
-  "Whirlwind": { "type": "Normal", "power": null, "accuracy": 100, "is_status": true },
-  "Will-O-Wisp": { "type": "Fire", "power": null, "accuracy": 75, "is_status": true },
-  "Wing Attack": { "type": "Flying", "power": 60, "accuracy": 100, "is_status": false },
-  "Wish": { "type": "Normal", "power": null, "accuracy": null, "is_status": true },
-  "Wrap": { "type": "Normal", "power": 15, "accuracy": 85, "is_status": false },
-  "Yawn": { "type": "Normal", "power": null, "accuracy": null, "is_status": true }
+  "Pound": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Karate Chop": {
+    "type": "Fighting",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Double Slap": {
+    "type": "Normal",
+    "power": 15,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Comet Punch": {
+    "type": "Normal",
+    "power": 18,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Mega Punch": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Pay Day": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fire Punch": {
+    "type": "Fire",
+    "power": 75,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Ice Punch": {
+    "type": "Ice",
+    "power": 75,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Thunder Punch": {
+    "type": "Electric",
+    "power": 75,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Scratch": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Vise Grip": {
+    "type": "Normal",
+    "power": 55,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Guillotine": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 30,
+    "is_status": false
+  },
+  "Razor Wind": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Swords Dance": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Cut": {
+    "type": "Normal",
+    "power": 50,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Gust": {
+    "type": "Flying",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Wing Attack": {
+    "type": "Flying",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Whirlwind": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Fly": {
+    "type": "Flying",
+    "power": 70,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Bind": {
+    "type": "Normal",
+    "power": 15,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Slam": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Vine Whip": {
+    "type": "Grass",
+    "power": 35,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Stomp": {
+    "type": "Normal",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Double Kick": {
+    "type": "Fighting",
+    "power": 30,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mega Kick": {
+    "type": "Normal",
+    "power": 120,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Jump Kick": {
+    "type": "Fighting",
+    "power": 70,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Rolling Kick": {
+    "type": "Fighting",
+    "power": 60,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Sand Attack": {
+    "type": "Ground",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Headbutt": {
+    "type": "Normal",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Horn Attack": {
+    "type": "Normal",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fury Attack": {
+    "type": "Normal",
+    "power": 15,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Horn Drill": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 30,
+    "is_status": false
+  },
+  "Tackle": {
+    "type": "Normal",
+    "power": 35,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Body Slam": {
+    "type": "Normal",
+    "power": 85,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Wrap": {
+    "type": "Normal",
+    "power": 15,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Take Down": {
+    "type": "Normal",
+    "power": 90,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Thrash": {
+    "type": "Normal",
+    "power": 90,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Double-Edge": {
+    "type": "Normal",
+    "power": 120,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Tail Whip": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Poison Sting": {
+    "type": "Poison",
+    "power": 15,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Twineedle": {
+    "type": "Bug",
+    "power": 25,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Pin Missile": {
+    "type": "Bug",
+    "power": 14,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Leer": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Bite": {
+    "type": "Dark",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Growl": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Roar": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Sing": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 55,
+    "is_status": true
+  },
+  "Supersonic": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 55,
+    "is_status": true
+  },
+  "Sonic Boom": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Disable": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 55,
+    "is_status": true
+  },
+  "Acid": {
+    "type": "Poison",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Ember": {
+    "type": "Fire",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Flamethrower": {
+    "type": "Fire",
+    "power": 95,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mist": {
+    "type": "Ice",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Water Gun": {
+    "type": "Water",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Hydro Pump": {
+    "type": "Water",
+    "power": 120,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Surf": {
+    "type": "Water",
+    "power": 95,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Ice Beam": {
+    "type": "Ice",
+    "power": 95,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Blizzard": {
+    "type": "Ice",
+    "power": 120,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Psybeam": {
+    "type": "Psychic",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Bubble Beam": {
+    "type": "Water",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Aurora Beam": {
+    "type": "Ice",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Hyper Beam": {
+    "type": "Normal",
+    "power": 150,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Peck": {
+    "type": "Flying",
+    "power": 35,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Drill Peck": {
+    "type": "Flying",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Submission": {
+    "type": "Fighting",
+    "power": 80,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Low Kick": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Counter": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Seismic Toss": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Strength": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Absorb": {
+    "type": "Grass",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mega Drain": {
+    "type": "Grass",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Leech Seed": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 90,
+    "is_status": true
+  },
+  "Growth": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Razor Leaf": {
+    "type": "Grass",
+    "power": 55,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Solar Beam": {
+    "type": "Grass",
+    "power": 120,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Poison Powder": {
+    "type": "Poison",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Stun Spore": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Sleep Powder": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Petal Dance": {
+    "type": "Grass",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "String Shot": {
+    "type": "Bug",
+    "power": null,
+    "accuracy": 95,
+    "is_status": true
+  },
+  "Dragon Rage": {
+    "type": "Dragon",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fire Spin": {
+    "type": "Fire",
+    "power": 15,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Thunder Shock": {
+    "type": "Electric",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Thunderbolt": {
+    "type": "Electric",
+    "power": 95,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Thunder Wave": {
+    "type": "Electric",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Thunder": {
+    "type": "Electric",
+    "power": 120,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Rock Throw": {
+    "type": "Rock",
+    "power": 50,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Earthquake": {
+    "type": "Ground",
+    "power": 100,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fissure": {
+    "type": "Ground",
+    "power": null,
+    "accuracy": 30,
+    "is_status": false
+  },
+  "Dig": {
+    "type": "Ground",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Toxic": {
+    "type": "Poison",
+    "power": null,
+    "accuracy": 85,
+    "is_status": true
+  },
+  "Confusion": {
+    "type": "Psychic",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Psychic": {
+    "type": "Psychic",
+    "power": 90,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Hypnosis": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": 60,
+    "is_status": true
+  },
+  "Meditate": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Agility": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Quick Attack": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Rage": {
+    "type": "Normal",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Teleport": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Night Shade": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mimic": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Screech": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 85,
+    "is_status": true
+  },
+  "Double Team": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Recover": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Harden": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Minimize": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Smokescreen": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Confuse Ray": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Withdraw": {
+    "type": "Water",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Defense Curl": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Barrier": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Light Screen": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Haze": {
+    "type": "Ice",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Reflect": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Focus Energy": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Bide": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Metronome": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Mirror Move": {
+    "type": "Flying",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Self-Destruct": {
+    "type": "Normal",
+    "power": 200,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Egg Bomb": {
+    "type": "Normal",
+    "power": 100,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Lick": {
+    "type": "Ghost",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Smog": {
+    "type": "Poison",
+    "power": 20,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Sludge": {
+    "type": "Poison",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Bone Club": {
+    "type": "Ground",
+    "power": 65,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Fire Blast": {
+    "type": "Fire",
+    "power": 120,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Waterfall": {
+    "type": "Water",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Clamp": {
+    "type": "Water",
+    "power": 35,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Swift": {
+    "type": "Normal",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Skull Bash": {
+    "type": "Normal",
+    "power": 100,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Spike Cannon": {
+    "type": "Normal",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Constrict": {
+    "type": "Normal",
+    "power": 10,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Amnesia": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Kinesis": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": 80,
+    "is_status": true
+  },
+  "Soft-Boiled": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "High Jump Kick": {
+    "type": "Fighting",
+    "power": 85,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Glare": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Dream Eater": {
+    "type": "Psychic",
+    "power": 100,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Poison Gas": {
+    "type": "Poison",
+    "power": null,
+    "accuracy": 55,
+    "is_status": true
+  },
+  "Barrage": {
+    "type": "Normal",
+    "power": 15,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Leech Life": {
+    "type": "Bug",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Lovely Kiss": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Sky Attack": {
+    "type": "Flying",
+    "power": 140,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Transform": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Bubble": {
+    "type": "Water",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Dizzy Punch": {
+    "type": "Normal",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Spore": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Flash": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 70,
+    "is_status": true
+  },
+  "Psywave": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Splash": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Acid Armor": {
+    "type": "Poison",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Crabhammer": {
+    "type": "Water",
+    "power": 90,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Explosion": {
+    "type": "Normal",
+    "power": 250,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fury Swipes": {
+    "type": "Normal",
+    "power": 18,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Bonemerang": {
+    "type": "Ground",
+    "power": 50,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Rest": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Rock Slide": {
+    "type": "Rock",
+    "power": 75,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Hyper Fang": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Sharpen": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Conversion": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Tri Attack": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Super Fang": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Slash": {
+    "type": "Normal",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Substitute": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Struggle": {
+    "type": "Normal",
+    "power": 50,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Sketch": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Triple Kick": {
+    "type": "Fighting",
+    "power": 10,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Thief": {
+    "type": "Dark",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Spider Web": {
+    "type": "Bug",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Mind Reader": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Nightmare": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Flame Wheel": {
+    "type": "Fire",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Snore": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Curse": {
+    "type": "Unknown",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Flail": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Conversion 2": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Aeroblast": {
+    "type": "Flying",
+    "power": 100,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Cotton Spore": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 85,
+    "is_status": true
+  },
+  "Reversal": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Spite": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Powder Snow": {
+    "type": "Ice",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Protect": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Mach Punch": {
+    "type": "Fighting",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Scary Face": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 90,
+    "is_status": true
+  },
+  "Feint Attack": {
+    "type": "Dark",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Sweet Kiss": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Belly Drum": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Sludge Bomb": {
+    "type": "Poison",
+    "power": 90,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mud-Slap": {
+    "type": "Ground",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Octazooka": {
+    "type": "Water",
+    "power": 65,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Spikes": {
+    "type": "Ground",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Zap Cannon": {
+    "type": "Electric",
+    "power": 100,
+    "accuracy": 50,
+    "is_status": false
+  },
+  "Foresight": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Destiny Bond": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Perish Song": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Icy Wind": {
+    "type": "Ice",
+    "power": 55,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Detect": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Bone Rush": {
+    "type": "Ground",
+    "power": 25,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Lock-On": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Outrage": {
+    "type": "Dragon",
+    "power": 90,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Sandstorm": {
+    "type": "Rock",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Giga Drain": {
+    "type": "Grass",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Endure": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Charm": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Rollout": {
+    "type": "Rock",
+    "power": 30,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "False Swipe": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Swagger": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 90,
+    "is_status": true
+  },
+  "Milk Drink": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Spark": {
+    "type": "Electric",
+    "power": 65,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fury Cutter": {
+    "type": "Bug",
+    "power": 10,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Steel Wing": {
+    "type": "Steel",
+    "power": 70,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Mean Look": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Attract": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Sleep Talk": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Heal Bell": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Return": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Present": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Frustration": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Safeguard": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Pain Split": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Sacred Fire": {
+    "type": "Fire",
+    "power": 100,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Magnitude": {
+    "type": "Ground",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Dynamic Punch": {
+    "type": "Fighting",
+    "power": 100,
+    "accuracy": 50,
+    "is_status": false
+  },
+  "Megahorn": {
+    "type": "Bug",
+    "power": 120,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Dragon Breath": {
+    "type": "Dragon",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Baton Pass": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Encore": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Pursuit": {
+    "type": "Dark",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Rapid Spin": {
+    "type": "Normal",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Sweet Scent": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Iron Tail": {
+    "type": "Steel",
+    "power": 100,
+    "accuracy": 75,
+    "is_status": false
+  },
+  "Metal Claw": {
+    "type": "Steel",
+    "power": 50,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Vital Throw": {
+    "type": "Fighting",
+    "power": 70,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Morning Sun": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Synthesis": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Moonlight": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Hidden Power": {
+    "type": "Normal",
+    "power": 1,
+    "accuracy": 100,
+    "is_status": false,
+    "dynamic_type": true
+  },
+  "Cross Chop": {
+    "type": "Fighting",
+    "power": 100,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Twister": {
+    "type": "Dragon",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Rain Dance": {
+    "type": "Water",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Sunny Day": {
+    "type": "Fire",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Crunch": {
+    "type": "Dark",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mirror Coat": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Psych Up": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Extreme Speed": {
+    "type": "Normal",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Ancient Power": {
+    "type": "Rock",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Shadow Ball": {
+    "type": "Ghost",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Future Sight": {
+    "type": "Psychic",
+    "power": 80,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Rock Smash": {
+    "type": "Fighting",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Whirlpool": {
+    "type": "Water",
+    "power": 15,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Beat Up": {
+    "type": "Dark",
+    "power": 10,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Fake Out": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Uproar": {
+    "type": "Normal",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Stockpile": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Spit Up": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Swallow": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Heat Wave": {
+    "type": "Fire",
+    "power": 100,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Hail": {
+    "type": "Ice",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Torment": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Flatter": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Will-O-Wisp": {
+    "type": "Fire",
+    "power": null,
+    "accuracy": 75,
+    "is_status": true
+  },
+  "Memento": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Facade": {
+    "type": "Normal",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Focus Punch": {
+    "type": "Fighting",
+    "power": 150,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Smelling Salts": {
+    "type": "Normal",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Follow Me": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Nature Power": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Charge": {
+    "type": "Electric",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Taunt": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Helping Hand": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Trick": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Role Play": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Wish": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Assist": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Ingrain": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Superpower": {
+    "type": "Fighting",
+    "power": 120,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Magic Coat": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Recycle": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Revenge": {
+    "type": "Fighting",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Brick Break": {
+    "type": "Fighting",
+    "power": 75,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Yawn": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Knock Off": {
+    "type": "Dark",
+    "power": 20,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Endeavor": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Eruption": {
+    "type": "Fire",
+    "power": 150,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Skill Swap": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Imprison": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Refresh": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Grudge": {
+    "type": "Ghost",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Snatch": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Secret Power": {
+    "type": "Normal",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Dive": {
+    "type": "Water",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Arm Thrust": {
+    "type": "Fighting",
+    "power": 15,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Camouflage": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Tail Glow": {
+    "type": "Bug",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Luster Purge": {
+    "type": "Psychic",
+    "power": 95,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Mist Ball": {
+    "type": "Psychic",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Feather Dance": {
+    "type": "Flying",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Teeter Dance": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Blaze Kick": {
+    "type": "Fire",
+    "power": 85,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Mud Sport": {
+    "type": "Ground",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Ice Ball": {
+    "type": "Ice",
+    "power": 30,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Needle Arm": {
+    "type": "Grass",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Slack Off": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Hyper Voice": {
+    "type": "Normal",
+    "power": 90,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Poison Fang": {
+    "type": "Poison",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Crush Claw": {
+    "type": "Normal",
+    "power": 75,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Blast Burn": {
+    "type": "Fire",
+    "power": 150,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Hydro Cannon": {
+    "type": "Water",
+    "power": 150,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Meteor Mash": {
+    "type": "Steel",
+    "power": 100,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Astonish": {
+    "type": "Ghost",
+    "power": 30,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Weather Ball": {
+    "type": "Normal",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false,
+    "dynamic_type": true
+  },
+  "Aromatherapy": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Fake Tears": {
+    "type": "Dark",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Air Cutter": {
+    "type": "Flying",
+    "power": 55,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Overheat": {
+    "type": "Fire",
+    "power": 140,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Odor Sleuth": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Rock Tomb": {
+    "type": "Rock",
+    "power": 50,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Silver Wind": {
+    "type": "Bug",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Metal Sound": {
+    "type": "Steel",
+    "power": null,
+    "accuracy": 85,
+    "is_status": true
+  },
+  "Grass Whistle": {
+    "type": "Grass",
+    "power": null,
+    "accuracy": 55,
+    "is_status": true
+  },
+  "Tickle": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": 100,
+    "is_status": true
+  },
+  "Cosmic Power": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Water Spout": {
+    "type": "Water",
+    "power": 150,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Signal Beam": {
+    "type": "Bug",
+    "power": 75,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Shadow Punch": {
+    "type": "Ghost",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Extrasensory": {
+    "type": "Psychic",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Sky Uppercut": {
+    "type": "Fighting",
+    "power": 85,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Sand Tomb": {
+    "type": "Ground",
+    "power": 15,
+    "accuracy": 70,
+    "is_status": false
+  },
+  "Sheer Cold": {
+    "type": "Ice",
+    "power": null,
+    "accuracy": 30,
+    "is_status": false
+  },
+  "Muddy Water": {
+    "type": "Water",
+    "power": 95,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Bullet Seed": {
+    "type": "Grass",
+    "power": 10,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Aerial Ace": {
+    "type": "Flying",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Icicle Spear": {
+    "type": "Ice",
+    "power": 10,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Iron Defense": {
+    "type": "Steel",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Block": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Howl": {
+    "type": "Normal",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Dragon Claw": {
+    "type": "Dragon",
+    "power": 80,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Frenzy Plant": {
+    "type": "Grass",
+    "power": 150,
+    "accuracy": 90,
+    "is_status": false
+  },
+  "Bulk Up": {
+    "type": "Fighting",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Bounce": {
+    "type": "Flying",
+    "power": 85,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Mud Shot": {
+    "type": "Ground",
+    "power": 55,
+    "accuracy": 95,
+    "is_status": false
+  },
+  "Poison Tail": {
+    "type": "Poison",
+    "power": 50,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Covet": {
+    "type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Volt Tackle": {
+    "type": "Electric",
+    "power": 120,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Magical Leaf": {
+    "type": "Grass",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Water Sport": {
+    "type": "Water",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Calm Mind": {
+    "type": "Psychic",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Leaf Blade": {
+    "type": "Grass",
+    "power": 70,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Dragon Dance": {
+    "type": "Dragon",
+    "power": null,
+    "accuracy": null,
+    "is_status": true
+  },
+  "Rock Blast": {
+    "type": "Rock",
+    "power": 25,
+    "accuracy": 80,
+    "is_status": false
+  },
+  "Shock Wave": {
+    "type": "Electric",
+    "power": 60,
+    "accuracy": null,
+    "is_status": false
+  },
+  "Water Pulse": {
+    "type": "Water",
+    "power": 60,
+    "accuracy": 100,
+    "is_status": false
+  },
+  "Doom Desire": {
+    "type": "Steel",
+    "power": 120,
+    "accuracy": 85,
+    "is_status": false
+  },
+  "Psycho Boost": {
+    "type": "Psychic",
+    "power": 140,
+    "accuracy": 90,
+    "is_status": false
+  }
 }

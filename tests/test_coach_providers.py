@@ -173,11 +173,14 @@ def test_create_openrouter_provider_fails_cleanly_when_api_key_missing() -> None
 
 def test_provider_surfaces_http_error_cleanly() -> None:
     def failing_handler(_request: httpx.Request) -> httpx.Response:
-        return httpx.Response(503, text="Service Unavailable")
+        return httpx.Response(
+            404,
+            json={"error": {"message": "No endpoints found for deprecated-model"}},
+        )
 
     settings = AppSettings(_env_file=None)
     client = httpx.Client(transport=httpx.MockTransport(failing_handler))
     provider = create_coach_provider(CoachProviderName.OLLAMA, settings, http_client=client)
 
-    with pytest.raises(CoachProviderError, match="ollama request failed"):
+    with pytest.raises(CoachProviderError, match="No endpoints found for deprecated-model"):
         provider.generate_coaching(_make_sample_strategy_report())

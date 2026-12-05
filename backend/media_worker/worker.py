@@ -118,6 +118,8 @@ class MediaWorker:
                 target_scene=SceneLabel.BATTLE,
                 max_gap_seconds=4.0,
                 min_duration_seconds=1.0,
+                bridge_scenes=(SceneLabel.BAG_MENU, SceneLabel.PARTY_MENU),
+                max_bridge_gap_seconds=30.0,
             )
             party_menu_intervals = segment_scene_intervals(
                 classified_frames,

@@ -31,6 +31,8 @@ class Gen3UiLayout:
     battle_dialogue: RoiBox
     party_main_area: RoiBox
     party_prompt_bar: RoiBox
+    bag_list_panel: RoiBox
+    bag_description_box: RoiBox
     party_slot_rois: tuple[RoiBox, ...]
 
 
@@ -60,5 +62,7 @@ def load_ui_layout(layout_path: Path = DEFAULT_UI_LAYOUT_PATH) -> Gen3UiLayout:
         battle_dialogue=_to_roi(rois["battle_dialogue"]),
         party_main_area=_to_roi(rois["party_main_area"]),
         party_prompt_bar=_to_roi(rois["party_prompt_bar"]),
+        bag_list_panel=_to_roi(rois["bag_list_panel"]),
+        bag_description_box=_to_roi(rois["bag_description_box"]),
         party_slot_rois=tuple(_to_roi(slot) for slot in raw["party_slot_rois"]),
     )
