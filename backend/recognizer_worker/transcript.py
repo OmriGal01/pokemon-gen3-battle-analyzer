@@ -215,15 +215,19 @@ def _detect_actor_side(actor_phrase: str, rules: DialogueRules) -> tuple[ActorSi
     cleaned = actor_phrase.strip()
     lower = cleaned.lower()
     for prefix in rules.opponent_prefixes:
-        if lower.startswith(prefix):
-            return ActorSide.OPPONENT, cleaned[len(prefix) :].strip()
+        token = prefix.strip()
+        pattern = re.compile(rf"\b{re.escape(token)}\b", re.IGNORECASE)
+        if pattern.search(lower):
+            remainder = pattern.sub(" ", cleaned).strip()
+            return ActorSide.OPPONENT, " ".join(remainder.split())
     return ActorSide.PLAYER, cleaned
 
 
 def _parse_outcome_rule(ctx: _DialogueContext) -> BattleEvent | None:
     for event_type, phrases in ctx.rules.outcome_rules:
         if any(phrase in ctx.lower_text for phrase in phrases):
-            side = ctx.last_move_actor_side
+            explicit_side, _ = _detect_actor_side(ctx.cleaned_text, ctx.rules)
+            side = ActorSide.OPPONENT if explicit_side == ActorSide.OPPONENT else ctx.last_move_actor_side
             return ctx.build_event(
                 event_type=event_type,
                 actor_side=side,

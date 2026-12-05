@@ -77,16 +77,17 @@ def _fraction_cream_card(roi_bgr: np.ndarray) -> float:
 
 
 def _fraction_dark_battle_box(roi_bgr: np.ndarray) -> float:
-    """Measure the dark teal/slate dialogue panel shown across Ruby, Sapphire, and Emerald battles."""
+    """Measure the teal/slate dialogue panel shown across Ruby, Sapphire, and Emerald battles."""
     b, g, r = cv2.split(roi_bgr)
     b_i, g_i, r_i = b.astype(int), g.astype(int), r.astype(int)
+    # Covers both darker R/S slate (~[105, 82, 42]) and brighter Emerald teal (~[161, 157, 105]).
     teal_slate = (
         (b_i >= 60)
-        & (b_i <= 165)
+        & (b_i <= 205)
         & (g_i >= 50)
-        & (g_i <= 140)
+        & (g_i <= 195)
         & (r_i >= 20)
-        & (r_i <= 95)
+        & (r_i <= 135)
         & (b_i >= r_i + 15)
         & (g_i >= r_i + 10)
     )
@@ -142,23 +143,28 @@ def classify_normalized_frame(frame: np.ndarray) -> tuple[SceneLabel, float, flo
     has_enemy_hp = _has_hp_bar_color(_crop_roi(frame, ENEMY_HP_BAR_ROI))
     has_player_hp = _has_hp_bar_color(_crop_roi(frame, PLAYER_HP_BAR_ROI))
 
-    has_battle_bottom_panel = (
-        bottom_left_teal >= 0.45
-        or (bottom_left_teal >= 0.35 and bottom_right_white >= 0.45)
-        or (bottom_left_white >= 0.50 and bottom_right_white >= 0.45)
+    has_teal_panel = bottom_left_teal >= 0.45 or (
+        bottom_left_teal >= 0.35 and bottom_right_white >= 0.45
+    )
+    has_move_menu_panel = (
+        bottom_left_white >= 0.50
+        and bottom_right_white >= 0.45
+        and (has_enemy_hp or has_player_hp)
     )
 
     battle_score = 0.0
-    if has_battle_bottom_panel:
+    if has_teal_panel:
+        battle_score += 0.45
+    elif has_move_menu_panel:
         battle_score += 0.40
     if bottom_left_teal >= 0.45 and bottom_right_teal >= 0.45:
-        battle_score += 0.10
+        battle_score += 0.20
     if enemy_card >= 0.35:
-        battle_score += 0.20
+        battle_score += 0.15
     if player_card >= 0.35:
-        battle_score += 0.20
+        battle_score += 0.15
     if has_enemy_hp or has_player_hp:
-        battle_score += 0.10
+        battle_score += 0.15
     battle_confidence = round(min(1.0, battle_score), 3)
 
     party_backdrop = _fraction_party_teal(_crop_roi(frame, PARTY_MAIN_AREA_ROI))

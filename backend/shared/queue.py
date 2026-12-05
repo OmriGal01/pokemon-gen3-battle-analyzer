@@ -44,6 +44,9 @@ def connect_with_retry(
         raise ValueError("max_attempts must be at least 1")
 
     parameters = pika.URLParameters(rabbitmq_url)
+    # Long video downloads or CPU-bound OCR batches can exceed RabbitMQ's 60s default heartbeat.
+    parameters.heartbeat = 600
+    parameters.blocked_connection_timeout = 300
     last_error: Exception | None = None
 
     for attempt in range(1, max_attempts + 1):

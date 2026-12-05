@@ -224,6 +224,7 @@
   "Toxic": { "type": "Poison", "power": null, "accuracy": 85, "is_status": true },
   "Tri Attack": { "type": "Normal", "power": 80, "accuracy": 100, "is_status": false },
   "Twister": { "type": "Dragon", "power": 40, "accuracy": 100, "is_status": false },
+  "Uproar": { "type": "Normal", "power": 50, "accuracy": 100, "is_status": false },
   "Vital Throw": { "type": "Fighting", "power": 70, "accuracy": null, "is_status": false },
   "Water Gun": { "type": "Water", "power": 40, "accuracy": 100, "is_status": false },
   "Water Pulse": { "type": "Water", "power": 60, "accuracy": 100, "is_status": false },

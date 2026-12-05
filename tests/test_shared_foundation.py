@@ -29,8 +29,9 @@ def test_app_settings_masks_openrouter_api_key_in_repr() -> None:
 
 
 def test_app_settings_resolves_default_coach_models() -> None:
-    settings = AppSettings(_env_file=None)
+    settings = AppSettings(_env_file=None, ocr_engine="")  # type: ignore[arg-type]
 
+    assert settings.ocr_engine == "tesseract"
     assert settings.resolve_coach_model(CoachProviderName.NONE) is None
     assert settings.resolve_coach_model(CoachProviderName.OPENROUTER) == settings.openrouter_model
     assert settings.resolve_coach_model(CoachProviderName.OLLAMA) == settings.ollama_model

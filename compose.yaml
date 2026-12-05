@@ -1,3 +1,24 @@
+x-backend-common: &backend-common
+  build:
+    context: .
+    dockerfile: Dockerfile.backend
+  image: pokemon-gen3-analyzer-backend:latest
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    APP_WORKSPACE_DIR: /app/workspace
+    APP_SQLITE_PATH: /app/workspace/jobs.db
+    RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    OLLAMA_BASE_URL: http://ollama:11434/v1
+  volumes:
+    # Shared persistent workspace for SQLite job DB, video clips, frames, and JSON results.
+    - workspace_data:/app/workspace
+  depends_on:
+    rabbitmq:
+      condition: service_healthy
+  restart: unless-stopped
+
 services:
   rabbitmq:
     image: rabbitmq:3.13-management
@@ -32,6 +53,40 @@ services:
       start_period: 10s
     restart: unless-stopped
 
+  api:
+    <<: *backend-common
+    container_name: pokemon-analyzer-api
+    command: ["uvicorn", "backend.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+
+  media_worker:
+    <<: *backend-common
+    container_name: pokemon-analyzer-media-worker
+    command: ["python", "-m", "backend.media_worker.worker"]
+
+  recognizer_worker:
+    <<: *backend-common
+    container_name: pokemon-analyzer-recognizer-worker
+    command: ["python", "-m", "backend.recognizer_worker.worker"]
+
+  coach_worker:
+    <<: *backend-common
+    container_name: pokemon-analyzer-coach-worker
+    command: ["python", "-m", "backend.coach_worker.worker"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pokemon-analyzer-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
 volumes:
   rabbitmq_data:
   ollama_models:
+  workspace_data:

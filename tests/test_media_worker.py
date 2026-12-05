@@ -107,6 +107,23 @@ def test_classify_normalized_frame_distinguishes_battle_party_and_overworld() ->
     assert ow_party_conf < 0.7
 
 
+def test_classify_normalized_frame_recognizes_emerald_teal_and_rejects_overworld_text_box() -> None:
+    emerald_battle = _make_synthetic_battle_frame()
+    _fill_roi(emerald_battle, BATTLE_BOTTOM_LEFT_ROI, (161, 157, 105))
+    _fill_roi(emerald_battle, BATTLE_BOTTOM_RIGHT_ROI, (248, 248, 248))
+    scene, conf, _ = classify_normalized_frame(emerald_battle)
+    assert scene == SceneLabel.BATTLE
+    assert conf >= 0.85
+
+    # Overworld white NPC speech box with bright floor but NO HP bars must stay OVERWORLD.
+    overworld_speech = np.full((CANONICAL_GBA_HEIGHT, CANONICAL_GBA_WIDTH, 3), (225, 235, 240), dtype=np.uint8)
+    _fill_roi(overworld_speech, BATTLE_BOTTOM_LEFT_ROI, (248, 248, 248))
+    _fill_roi(overworld_speech, BATTLE_BOTTOM_RIGHT_ROI, (248, 248, 248))
+    ow_scene, ow_conf, _ = classify_normalized_frame(overworld_speech)
+    assert ow_scene == SceneLabel.OVERWORLD
+    assert ow_conf < 0.6
+
+
 def test_segment_scene_intervals_bridges_brief_animation_flash_mid_battle() -> None:
     frames = [
         ClassifiedFrame(index=0, timestamp_seconds=0.0, normalized_image_path="f0.png", scene=SceneLabel.OVERWORLD, battle_confidence=0.1, party_menu_confidence=0.0),

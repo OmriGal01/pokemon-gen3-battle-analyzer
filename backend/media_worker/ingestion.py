@@ -141,7 +141,7 @@ def ingest_video_clip(
         "yt_dlp",
         "--no-playlist",
         "-f",
-        "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+        "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best[height<=720]/best",
         "--merge-output-format",
         "mp4",
         "-o",

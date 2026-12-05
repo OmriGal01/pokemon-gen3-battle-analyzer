@@ -74,7 +74,7 @@
     },
     {
       "status_name": "confusion",
-      "pattern": "\\bconfused\\b"
+      "pattern": "\\b(?:became|is)\\s+confused\\b"
     }
   ]
 }

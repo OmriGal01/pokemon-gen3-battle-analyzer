@@ -73,11 +73,12 @@ class RapidOcrRecognizer:
             return OcrResult(text="", confidence=0.0, engine=self.engine_name)
 
         # Sort lines top-to-bottom, then left-to-right so two-line GBA dialogue reads in order.
+        # At 3x upscale one GBA line is ~48px tall, so a 24px row bucket prevents jitter flips.
         def _sort_key(item: Any) -> tuple[float, float]:
             box = item[0]
             top_y = min(point[1] for point in box)
             left_x = min(point[0] for point in box)
-            return (round(top_y / 12.0), left_x)
+            return (round(top_y / 24.0), left_x)
 
         ordered = sorted(detections, key=_sort_key)
         lines: list[str] = []
@@ -165,10 +166,12 @@ def correct_vocabulary_term(
         return None, 0.0
 
     normalized_to_canonical = {candidate.upper(): candidate for candidate in candidates}
+    # Use full-string ratio instead of WRatio so partial substrings (e.g., "Slam" vs "Body Slam")
+    # do not outrank full move/species names with minor single-character OCR noise.
     match = process.extractOne(
         normalized_query,
         list(normalized_to_canonical.keys()),
-        scorer=fuzz.WRatio,
+        scorer=fuzz.ratio,
     )
     if match is None:
         return None, 0.0

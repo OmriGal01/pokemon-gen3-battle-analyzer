@@ -97,6 +97,20 @@ def test_detect_viewport_from_paths_loads_pngs_from_disk(tmp_path: Path) -> None
     assert viewport.matches_gba_aspect is True
 
 
+def test_detect_gba_viewport_strips_static_white_bezel_via_temporal_range() -> None:
+    # Simulate YouTube white Pokeball sidebars that stay constant while the 3:2 GBA screen changes.
+    frame_a = np.full((360, 640, 3), (240, 240, 240), dtype=np.uint8)
+    frame_b = np.full((360, 640, 3), (240, 240, 240), dtype=np.uint8)
+    frame_a[:, 50:590] = (90, 140, 110)
+    frame_b[:, 50:590] = (170, 210, 195)
+
+    viewport = detect_gba_viewport([frame_a, frame_b])
+
+    assert (viewport.x, viewport.y, viewport.width, viewport.height) == (50, 0, 540, 360)
+    assert viewport.aspect_ratio == pytest.approx(1.5, abs=0.001)
+    assert viewport.matches_gba_aspect is True
+
+
 def test_detect_gba_viewport_rejects_empty_input() -> None:
     with pytest.raises(ViewportDetectionError):
         detect_gba_viewport([])

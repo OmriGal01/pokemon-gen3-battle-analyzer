@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from backend.shared.models import CoachProviderName, OcrEngineName
@@ -25,7 +25,15 @@ class AppSettings(BaseSettings):
     rabbitmq_recognize_queue: str = "recognize_jobs"
     rabbitmq_coach_queue: str = "coach_jobs"
 
-    ocr_engine: OcrEngineName = "rapidocr"
+    ocr_engine: OcrEngineName = "tesseract"
+
+    @field_validator("ocr_engine", mode="before")
+    @classmethod
+    def default_blank_ocr_engine(cls, value: object) -> object:
+        # Treat blank env values (e.g., `OCR_ENGINE=` copied from .env.example) as the default.
+        if isinstance(value, str) and not value.strip():
+            return "tesseract"
+        return value
 
     default_coach_provider: CoachProviderName = CoachProviderName.NONE
 
