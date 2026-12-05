@@ -1,0 +1,80 @@
+{
+  "opponent_prefixes": [
+    "foe's ",
+    "foes ",
+    "foe ",
+    "wild "
+  ],
+  "opponent_trainer_titles": [
+    "leader",
+    "elite",
+    "champion",
+    "trainer",
+    "youngster",
+    "lass",
+    "foe"
+  ],
+  "healing_items": [
+    "Full Restore",
+    "Max Potion",
+    "Hyper Potion",
+    "Super Potion",
+    "Potion",
+    "Fresh Water",
+    "Soda Pop",
+    "Lemonade",
+    "Moomoo Milk",
+    "EnergyPowder",
+    "Energy Root",
+    "Sitrus Berry",
+    "Oran Berry"
+  ],
+  "outcome_rules": [
+    {
+      "event_type": "super_effective",
+      "patterns": ["super effective"]
+    },
+    {
+      "event_type": "not_very_effective",
+      "patterns": ["not very effective"]
+    },
+    {
+      "event_type": "no_effect",
+      "patterns": ["doesn't affect", "doesnt affect"]
+    },
+    {
+      "event_type": "critical_hit",
+      "patterns": ["critical hit"]
+    },
+    {
+      "event_type": "attack_missed",
+      "patterns": ["attack missed", "avoided the attack"]
+    }
+  ],
+  "status_rules": [
+    {
+      "status_name": "burn",
+      "pattern": "\\bburned\\b"
+    },
+    {
+      "status_name": "paralysis",
+      "pattern": "\\bparalyzed\\b"
+    },
+    {
+      "status_name": "poison",
+      "pattern": "\\bpoisoned\\b"
+    },
+    {
+      "status_name": "sleep",
+      "pattern": "\\bfell\\s+asleep\\b"
+    },
+    {
+      "status_name": "freeze",
+      "pattern": "\\bfrozen\\b"
+    },
+    {
+      "status_name": "confusion",
+      "pattern": "\\bconfused\\b"
+    }
+  ]
+}
