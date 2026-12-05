@@ -7,26 +7,17 @@ import cv2
 import numpy as np
 from pydantic import BaseModel, Field
 
-from backend.media_worker.segmentation import (
-    ENEMY_HP_BAR_ROI,
-    ENEMY_HUD_CARD_ROI,
-    PLAYER_HP_BAR_ROI,
-    PLAYER_HUD_CARD_ROI,
-)
+from backend.shared.ui_layout import load_ui_layout
 
-# Canonical 480x320 (2x native 240x160 GBA) text regions for Ruby/Sapphire/Emerald.
-ENEMY_NAMEPLATE_ROI = (30, 38, 212, 64)
-PLAYER_NAMEPLATE_ROI = (274, 152, 456, 178)
-BATTLE_DIALOGUE_ROI = (24, 236, 456, 308)
-
-PARTY_SLOT_ROIS: tuple[tuple[int, int, int, int], ...] = (
-    (16, 108, 168, 148),
-    (184, 26, 456, 66),
-    (184, 70, 456, 110),
-    (184, 114, 456, 154),
-    (184, 158, 456, 198),
-    (184, 202, 456, 242),
-)
+_UI_LAYOUT = load_ui_layout()
+ENEMY_HUD_CARD_ROI = _UI_LAYOUT.enemy_hud_card
+PLAYER_HUD_CARD_ROI = _UI_LAYOUT.player_hud_card
+ENEMY_HP_BAR_ROI = _UI_LAYOUT.enemy_hp_bar
+PLAYER_HP_BAR_ROI = _UI_LAYOUT.player_hp_bar
+ENEMY_NAMEPLATE_ROI = _UI_LAYOUT.enemy_nameplate
+PLAYER_NAMEPLATE_ROI = _UI_LAYOUT.player_nameplate
+BATTLE_DIALOGUE_ROI = _UI_LAYOUT.battle_dialogue
+PARTY_SLOT_ROIS = _UI_LAYOUT.party_slot_rois
 
 
 class HpBarColor(StrEnum):

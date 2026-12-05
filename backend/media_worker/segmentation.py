@@ -12,16 +12,17 @@ from backend.media_worker.viewport import (
     CANONICAL_GBA_WIDTH,
     ViewportBox,
 )
+from backend.shared.ui_layout import load_ui_layout
 
-# Canonical 480x320 (2x native 240x160 GBA) regions of interest for Gen 3 UI detection.
-ENEMY_HUD_CARD_ROI = (24, 32, 224, 90)
-PLAYER_HUD_CARD_ROI = (252, 148, 460, 222)
-BATTLE_BOTTOM_LEFT_ROI = (16, 236, 228, 308)
-BATTLE_BOTTOM_RIGHT_ROI = (252, 236, 464, 308)
-ENEMY_HP_BAR_ROI = (104, 66, 200, 74)
-PLAYER_HP_BAR_ROI = (348, 182, 444, 190)
-PARTY_MAIN_AREA_ROI = (16, 24, 464, 240)
-PARTY_PROMPT_BAR_ROI = (16, 256, 360, 308)
+_UI_LAYOUT = load_ui_layout()
+ENEMY_HUD_CARD_ROI = _UI_LAYOUT.enemy_hud_card
+PLAYER_HUD_CARD_ROI = _UI_LAYOUT.player_hud_card
+BATTLE_BOTTOM_LEFT_ROI = _UI_LAYOUT.battle_bottom_left
+BATTLE_BOTTOM_RIGHT_ROI = _UI_LAYOUT.battle_bottom_right
+ENEMY_HP_BAR_ROI = _UI_LAYOUT.enemy_hp_bar
+PLAYER_HP_BAR_ROI = _UI_LAYOUT.player_hp_bar
+PARTY_MAIN_AREA_ROI = _UI_LAYOUT.party_main_area
+PARTY_PROMPT_BAR_ROI = _UI_LAYOUT.party_prompt_bar
 
 
 class SceneLabel(StrEnum):

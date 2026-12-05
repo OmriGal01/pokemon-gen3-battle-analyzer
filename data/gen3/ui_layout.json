@@ -1,0 +1,27 @@
+{
+  "canonical_width": 480,
+  "canonical_height": 320,
+  "gba_aspect_ratio": 1.5,
+  "aspect_ratio_tolerance": 0.12,
+  "rois": {
+    "enemy_hud_card": [24, 32, 224, 90],
+    "player_hud_card": [252, 148, 460, 222],
+    "battle_bottom_left": [16, 236, 228, 308],
+    "battle_bottom_right": [252, 236, 464, 308],
+    "enemy_hp_bar": [104, 66, 200, 74],
+    "player_hp_bar": [348, 182, 444, 190],
+    "enemy_nameplate": [30, 38, 212, 64],
+    "player_nameplate": [274, 152, 456, 178],
+    "battle_dialogue": [24, 236, 456, 308],
+    "party_main_area": [16, 24, 464, 240],
+    "party_prompt_bar": [16, 256, 360, 308]
+  },
+  "party_slot_rois": [
+    [16, 108, 168, 148],
+    [184, 26, 456, 66],
+    [184, 70, 456, 110],
+    [184, 114, 456, 154],
+    [184, 158, 456, 198],
+    [184, 202, 456, 242]
+  ]
+}

@@ -7,10 +7,13 @@ import cv2
 import numpy as np
 from pydantic import BaseModel
 
-CANONICAL_GBA_WIDTH = 480
-CANONICAL_GBA_HEIGHT = 320
-GBA_ASPECT_RATIO = 3.0 / 2.0
-ASPECT_RATIO_TOLERANCE = 0.12
+from backend.shared.ui_layout import load_ui_layout
+
+_UI_LAYOUT = load_ui_layout()
+CANONICAL_GBA_WIDTH = _UI_LAYOUT.canonical_width
+CANONICAL_GBA_HEIGHT = _UI_LAYOUT.canonical_height
+GBA_ASPECT_RATIO = _UI_LAYOUT.gba_aspect_ratio
+ASPECT_RATIO_TOLERANCE = _UI_LAYOUT.aspect_ratio_tolerance
 
 
 class ViewportDetectionError(RuntimeError):
