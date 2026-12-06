@@ -7,12 +7,52 @@ from typing import Any, Protocol
 import httpx
 from pydantic import BaseModel, Field
 
-from backend.recognizer_worker.strategy import StrategyReport
+from backend.recognizer_worker.strategy import FindingSeverity, StrategyReport
 from backend.shared.config import AppSettings
 from backend.shared.models import CoachProviderName
 
 _JSON_FENCE_PATTERN = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL | re.IGNORECASE)
 TIMESTAMP_TOLERANCE_SECONDS = 1.5
+MAX_PROMPT_FINDINGS = 10
+
+_SEVERITY_PRIORITY = {
+    FindingSeverity.HIGH_RISK: 0,
+    FindingSeverity.WARNING: 1,
+    FindingSeverity.INFO: 2,
+}
+
+# Strict JSON Schema enforced by Ollama's OpenAI-compatible structured-output decoder so small
+# local models (e.g. qwen2.5:1.5b) cannot drift into Markdown prose or echo the input schema.
+_OLLAMA_COACH_RESPONSE_FORMAT: dict[str, Any] = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "pokemon_coach_report",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"},
+                "takeaways": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "timestamp_seconds": {"type": ["number", "null"]},
+                            "advice": {"type": "string"},
+                        },
+                        "required": ["timestamp_seconds", "advice"],
+                        "additionalProperties": False,
+                    },
+                },
+                "next_battle_tip": {"type": "string"},
+            },
+            "required": ["summary", "takeaways", "next_battle_tip"],
+            "additionalProperties": False,
+        },
+    },
+}
 
 
 class CoachProviderError(RuntimeError):
@@ -56,41 +96,43 @@ class CoachProvider(Protocol):
 
 
 def build_compact_coach_messages(report: StrategyReport) -> list[dict[str, str]]:
-    """Build a small, budget-safe prompt containing only deterministic findings and timestamps."""
+    """Build a small, budget-safe prompt containing only top deterministic findings and totals."""
+    # Cap findings globally across battles so long multi-battle recordings never exceed local
+    # Ollama's default context window (which would silently truncate the system prompt).
+    ranked_findings = sorted(
+        (finding for battle in report.battles for finding in battle.findings),
+        key=lambda f: (_SEVERITY_PRIORITY.get(f.severity, 9), f.timestamp_seconds),
+    )[:MAX_PROMPT_FINDINGS]
+
     compact_payload = {
         "overall_risk_rating": report.overall_risk_rating,
         "mvp_species": report.mvp_species,
+        "battles_count": len(report.battles),
         "party_sources_used": report.party_sources_used,
+        "totals": {
+            "player_attacks": sum(b.player_attacks for b in report.battles),
+            "super_effective_attacks": sum(b.super_effective_attacks for b in report.battles),
+            "resisted_or_immune_attacks": sum(b.resisted_or_immune_attacks for b in report.battles),
+            "heals_used_by_player": sum(b.heals_used_by_player for b in report.battles),
+            "faints_suffered": sum(b.faints_suffered for b in report.battles),
+            "close_calls": sum(b.close_calls for b in report.battles),
+        },
         "rng_audit": report.rng_audit.model_dump(),
-        "battles": [
+        "top_findings": [
             {
-                "battle_index": battle.battle_index,
-                "start_seconds": battle.start_seconds,
-                "end_seconds": battle.end_seconds,
-                "risk_rating": battle.risk_rating,
-                "player_attacks": battle.player_attacks,
-                "super_effective_attacks": battle.super_effective_attacks,
-                "resisted_or_immune_attacks": battle.resisted_or_immune_attacks,
-                "heals_used_by_player": battle.heals_used_by_player,
-                "faints_suffered": battle.faints_suffered,
-                "close_calls": battle.close_calls,
-                "findings": [
-                    {
-                        "timestamp_seconds": f.timestamp_seconds,
-                        "category": f.category.value,
-                        "severity": f.severity.value,
-                        "title": f.title,
-                        "detail": f.detail,
-                        "recommended_switch": (
-                            f.switch_recommendation.recommended_species
-                            if f.switch_recommendation
-                            else None
-                        ),
-                    }
-                    for f in battle.findings[:12]
-                ],
+                "battle_index": f.battle_index,
+                "timestamp_seconds": f.timestamp_seconds,
+                "category": f.category.value,
+                "severity": f.severity.value,
+                "title": f.title,
+                "detail": f.detail,
+                "recommended_switch": (
+                    f.switch_recommendation.recommended_species
+                    if f.switch_recommendation
+                    else None
+                ),
             }
-            for battle in report.battles
+            for f in ranked_findings
         ],
     }
 
@@ -102,7 +144,7 @@ def build_compact_coach_messages(report: StrategyReport) -> list[dict[str, str]]
         '{"summary": "<2-3 sentence overview>", '
         '"takeaways": [{"timestamp_seconds": <number or null>, "advice": "<specific actionable point>"}], '
         '"next_battle_tip": "<1 sentence recommendation>"}. '
-        "Include at most 4 takeaways and only cite timestamps present in the input."
+        "Include 1 to 4 takeaways and only cite timestamps present in top_findings (or null for general advice)."
     )
     user_prompt = (
         "Generate concise Gen 3 coaching feedback from this deterministic battle report:\n"
@@ -246,11 +288,16 @@ class OpenAICompatibleCoachProvider:
         if self._api_key:
             headers["Authorization"] = f"Bearer {self._api_key}"
 
-        request_body = {
+        request_body: dict[str, Any] = {
             "model": self._model,
             "messages": build_compact_coach_messages(report),
             "temperature": 0.2,
-            "max_tokens": 450,
+            "max_tokens": 650,
+            "response_format": (
+                _OLLAMA_COACH_RESPONSE_FORMAT
+                if self._provider == CoachProviderName.OLLAMA
+                else {"type": "json_object"}
+            ),
         }
 
         client = self._http_client or httpx.Client(timeout=self._timeout_seconds)
@@ -331,6 +378,7 @@ def create_coach_provider(
             base_url=settings.ollama_base_url,
             model=model,
             api_key=None,
+            timeout_seconds=90.0,
             http_client=http_client,
         )
 

@@ -132,6 +132,8 @@ def test_ollama_provider_works_without_api_key() -> None:
 
     assert "Authorization" not in captured_requests[0].headers
     assert str(captured_requests[0].url) == "http://localhost:11434/v1/chat/completions"
+    sent_payload = json.loads(captured_requests[0].content.decode("utf-8"))
+    assert sent_payload["response_format"]["type"] == "json_schema"
     assert coach_report.provider == CoachProviderName.OLLAMA
     assert coach_report.model == "qwen2.5:1.5b"
     assert len(coach_report.takeaways) == 1
